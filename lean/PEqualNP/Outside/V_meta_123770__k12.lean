@@ -1064,9 +1064,9 @@ structure Cm where
   a : List Nat
   b : List Nat
 def NN : Nat := 334
-def AA : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x1ffd) 64) 0xffdffdffdffdffdf) 64) 0xfdffdffdffdffdff) 64) 0xdffdffdfffbfff7f) 64) 0xfefffdfffbfff7ff) 64) 0xefffdfffbfff7ffe
-def HX : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x2000400080) 64) 0x100020004000800) 64) 0x1000200040008000
-def HY : Nat := Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x2002) 64) 0x20020020020020) 64) 0x200200200200200) 64) 0x2002000000000000) 64) 0x0) 64) 0x0
+def AA : Nat := 0x1ffdffdffdffdffdffdffdffdffdffdffdffdffdffdfffbfff7ffefffdfffbfff7ffefffdfffbfff7ffe
+def HX : Nat := 0x200040008001000200040008001000200040008000
+def HY : Nat := 0x200200200200200200200200200200200200200200000000000000000000000000000000000000000000
 noncomputable section core
 def st (n : Nat) (f : Nat → Bool) : Bool := Nat.rec (motive := fun _ => Bool) (f 0) (fun m _ => f m) (Nat.succ n)
 def sp (d : Bool) (l s : Nat) : Nat :=
@@ -3172,18 +3172,16 @@ theorem look1_sound (hR : RR R) (hRle : ∀ x, R x ≤ 10) (hRinj : ∀ x y, R x
       refine one_sound X hR hRle hRinj ih hs hcod hlen hk hl hmW hyk hy2 fun a ha c hc hne har hcr => ⟨pairsS, hy1, fun h hp => ?_⟩
       exact pairs_any hp (fs_mem (List.mem_map_of_mem ha) har) (fs_mem (List.mem_map_of_mem hc) hcr) (fun e => hne (congrArg V_meta_123770__k12_aux.X.s e))
 end sound
-def rawP : List ℕ := [(Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff7ff7ff) 64) 0x7ff001e003c00780) 64) 0xf001e003c007800) 64) 0xf001e003c0078004) 64) 0x40040040040040) 64) 0x400400400400400) 64) 0x4004004000000000) 64) 0x0) 64) 0x7ffe), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7f) 64) 0xf7ff7ff000000000) 64) 0xe001c003800) 64) 0x7000e001c0038007) 64) 0xe001c00380018) 64) 0x180180180180180) 64) 0x1801801801801801) 64) 0x8018018000000000) 64) 0x0) 64) 0x1fffbfff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff7ff00) 64) 0x0) 64) 0x30006000c001) 64) 0x80030006000c0018) 64) 0x30006000c000e0) 64) 0xe00e00e00e00e00) 64) 0xe00e00e00e00e00e) 64) 0xe00e0000000000) 64) 0x3fff7ff) 64) 0xefffc00000000000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff7ff00000000) 64) 0x0) 64) 0xc00180030006) 64) 0xc001800300060) 64) 0xc0018003000700) 64) 0x7007007007007007) 64) 0x70070070070070) 64) 0x70070000000007f) 64) 0xfefffdfff8000000) 64) 0x0), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff7ff7) 64) 0xff00000000000000) 64) 0x0) 64) 0x7000e001c0038) 64) 0x7000e001c00380) 64) 0x7000e001c001801) 64) 0x8018018018018018) 64) 0x180180180180180) 64) 0x1801801fffbfff00) 64) 0x0) 64) 0x0), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7) 64) 0xff00000000000000) 64) 0x0) 64) 0x7ff1002200440088) 64) 0x110022004400880) 64) 0x1100220044008128) 64) 0x1281281281281281) 64) 0x2812812812812812) 64) 0x8128128000000000) 64) 0x1fff8000000) 64) 0xfffc0003fff0000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff0) 64) 0x0) 64) 0x7ff000000000) 64) 0x2020404080810) 64) 0x1020204040808101) 64) 0x202040408080244) 64) 0x2442442442442442) 64) 0x4424424424424424) 64) 0x4244244000000000) 64) 0xfffc00000007ff) 64) 0xe000000000007ffe), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff00000000) 64) 0x7ff) 64) 0x404080810102) 64) 0x204040808101020) 64) 0x2040408081010890) 64) 0x8908908908908908) 64) 0x9089089089089089) 64) 0x8908900003fff00) 64) 0x3fff000) 64) 0x1fff80000000), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff00) 64) 0x7ff0000007ff000) 64) 0x148029005200) 64) 0xa40148029005200a) 64) 0x4014802900521401) 64) 0x4014014014014014) 64) 0x140140140140140) 64) 0x1401401fff80007f) 64) 0xfe00000000000000) 64) 0x0), (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (Nat.lor (Nat.shiftLeft (0x7ff0000) 64) 0x7ff0007ff0007f) 64) 0xf0000007ff000000) 64) 0x4a9095212a425) 64) 0x484a9095212a4254) 64) 0x84a9095212a40000) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0) 64) 0x0)]
+def rawP : List ℕ := [0x7ff7ff7ff7ff001e003c007800f001e003c007800f001e003c007800400400400400400400400400400400400400400400000000000000000000000000000000000007ffe, 0x7ff7ff7ff00000000000000e001c0038007000e001c0038007000e001c00380018018018018018018018018018018018018018018000000000000000000000000000001fffbfff0000, 0x7ff7ff000000000000000000000030006000c00180030006000c00180030006000c000e00e00e00e00e00e00e00e00e00e00e00e00e00e00000000000000000003fff7ffefffc00000000000, 0x7ff7ff0000000000000000000000000000c00180030006000c00180030006000c001800300070070070070070070070070070070070070070070000000007ffefffdfff80000000000000000000000, 0x7ff7ff7ff0000000000000000000000000000000007000e001c0038007000e001c0038007000e001c001801801801801801801801801801801801801801801fffbfff0000000000000000000000000000000000, 0x7ff0000000000000000000000000000007ff100220044008801100220044008801100220044008128128128128128128128128128128128128128128000000000000001fff80000000fffc0003fff0000, 0x7ff0000000000000000000007ff00000000000020204040808101020204040808101020204040808024424424424424424424424424424424424424424400000000000fffc00000007ffe000000000007ffe, 0x7ff0000000000000000000007ff0000404080810102020404080810102020404080810108908908908908908908908908908908908908908900003fff000000000003fff00000001fff80000000, 0x7ff0007ff0000007ff0000000148029005200a40148029005200a4014802900521401401401401401401401401401401401401401401fff80007ffe000000000000000000000000000000, 0x7ff0000007ff0007ff0007ff0000007ff0000000004a9095212a425484a9095212a425484a9095212a4000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
 def xw (e : ℕ × ℕ) : ℕ := rawP.getD e.1 0 ||| rawP.getD e.2 0
 def rawL (E : List (ℕ × ℕ)) : List ℕ := rawP ++ E.map xw
 def six : List (ℕ × ℕ) := []
 def rawG : List ℕ := rawL six
-def FPM : ℕ := 0
-def FULL : ℕ := 2 ^ NN - 1
 def TG : ℕ := AA
-def kz (Z : ℕ) : ℕ := (List.range 10).foldr (fun i x => bif Nat.testBit Z i then Nat.lor x (Nat.land (Nat.lor (rawP.getD i 0) (Nat.shiftRight (rawP.getD i 0) NN)) FULL) else x) 0
-def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.xor (kz Z) FULL)
-def fz (Z : ℕ) : ℕ := Nat.land FPM (Nat.xor (kz Z) FULL)
-def mz (Z : ℕ) : ℕ := Nat.lor (Nat.lor (lz Z) (fz Z)) (Nat.shiftLeft (lz Z) NN)
+def survivingRows : List ℕ := [0x1ffdffdffdffdffdffdffdffdffdffdffdffdffdffdfffbfff7ffefffdfffbfff7ffefffdfffbfff7ffe, 0x1ff9ff9ff9ff9ff9ff9ff9ff9ff9ff8000000000001ff83ff07fe0ffc1ff83ff07fe0ffc1ff83ff00000, 0x1fe5fe5fe5fe5fe5fe5fe4000000001fe5fe5fe5fe5fc7bf8f7f1efe3dfc7bf8f7f1efe3c00000007f1e, 0x1fe1fe1fe1fe1fe1fe1fe0000000000000000000001fc03f807f00fe01fc03f807f00fe0000000000000, 0x1f1df1df1df1df1c000001f1df1df1df1df1df1df1df3fbe7f7cfef9fdf3f800000000001f3fbe7f7cfe, 0x1f19f19f19f19f18000001f19f19f18000000000001f383e707ce0f9c1f38000000000001f383e700000, 0x1f05f05f05f05f04000000000000001f05f05f05f05f07be0f7c1ef83df0780000000000000000007c1e, 0x1f01f01f01f01f00000000000000000000000000001f003e007c00f801f0000000000000000000000000, 0x18fd8fd8fc0000018fd8fd8fd8fd8fd8fd8fd8fd8fdcffb9ff0000000000039ff73fee7fdcffb9ff73fe, 0x18f98f98f80000018f98f98f98f98f8000000000001cf839f00000000000039f073e0e7c1cf839f00000, 0x18e58e58e40000018e58e40000000018e58e58e58e5cc7b98f00000000000398f731ee63c0000000731e, 0x18e18e18e00000018e18e0000000000000000000001cc039800000000000039807300e60000000000000, 0x181d81d81c00000000000181d81d81d81d81d81d81dc3fb87f00000000000000000000001c3fb87f70fe, 0x1819819818000000000001819819818000000000001c38387000000000000000000000001c3838700000, 0x1805805804000000000000000000001805805805805c07b80f000000000000000000000000000000701e, 0x1801801800000000000000000000000000000000001c0038000000000000000000000000000000000000, 0x7fc7fc7fc7fc7fc7fc7fc7fc7fc7fc7fc00000000ffe1ffc3ff87ff0ffe1ffc3ff87ff0ffe, 0x7f87f87f87f87f87f87f800000000000000000000fe01fc03f807f00fe01fc03f807f00000, 0x7e47e47e47e40000000007e47e47e47e400000000f1e1e3c3c7878f0f1e1e3c00000000f1e, 0x7e07e07e07e000000000000000000000000000000f001e003c007800f001e0000000000000, 0x71c71c00000071c71c71c71c71c71c71c00000000cfe19fc33f80000000000033f867f0cfe, 0x71871800000071871871800000000000000000000ce019c033800000000000033806700000, 0x70470400000000000000070470470470400000000c1e183c30780000000000000000000c1e, 0x70070000000000000000000000000000000000000c00180030000000000000000000000000, 0xfc0fc0fc0fc0fc0fc0fc0fc0fc00000000000000000001ff03fe07fc0ff81ff03fe, 0xf80f80f80f80f800000000000000000000000000000001f003e007c00f801f00000, 0xe40e40000000000e40e40e40e4000000000000000000018f031e063c0000000031e, 0xe00e000000000000000000000000000000000000000001800300060000000000000, 0x1c01c01c01c01c01c01c00000000000000000000000000000003f807f00fe, 0x1801801800000000000000000000000000000000000000000003800700000, 0x40040040040000000000000000000000000000000000000001e, 0x0]
+def survivingCols : List ℕ := [0x1ffdffdffdffdffdffdffdffdffdffdffdffdffdffdfffbfff7ffefffdfffbfff7ffefffdfffbfff7ffe, 0x1ed5ed4001ed5ed5ed5ed5ed5ed5ed5ed5ed5ed4001bff37fe6ffcdff800037fe6ffc0001bff00006ffc, 0x1db8001db9db9db9db9db9db9db8001db9db9db9db97f7afef5fde00017f7afef0000bfbd7f7afef0000, 0x1c90000001c91c91c91c91c91c90001c91c91c900013f727ee4fdc000000027ee000000013f700000000, 0x176d76d76d76c00176d76d76d76d76d76d76c00176defe80007bfaf7f5efe80007bfaf7f40003dfd7bfa, 0x1645644001644001645645645645645645644000001afe00006bf8d7f000000006bf8000000000006bf8, 0x15280015295280015295295295280015295280015296f680005bda00016f680000000b7b40002ded0000, 0x14000000014000014014014014000014014000000012f600004bd8000000000000000000000000000000, 0xbfcbfcbfcbfcbfcbfc000bfc000bfcbfc000bfcbfc0003f5b0000fd6dfadbf5b7eb6fd6dfadbf5b7eb6, 0xad4ad4000ad4ad4ad4000ad4000ad4ad4000ad4000000375a0000dd68000375a6eb40001bad00006eb4, 0x9b80009b89b89b89b80009b80000009b80009b89b80002f4b000000017a5af4b0000bd2d7a5af4b0000, 0x890000000890890890000890000000890000890000000274a00000000000274a000000013a500000000, 0x36c36c36c36c00036c00036c00036c36c00000036c00000000000f565eac80007ab2f5640003d597ab2, 0x24424400024400024400024400024424400000000000000000000d56000000006ab0000000000006ab0, 0x1280001281280001280001280000001280000001280000000000000016a480000000b5240002d490000, 0x0, 0x1ffdffc001ffc001ffc001ffdffc001ffdffdffcd5b9ab7356e6adcd5b9ab7356e6adcd5b9ab7356e, 0x1ed4000001ed4001ed4001ed5ed4001ed5ed400095b12b6256c4ad800012b6256c000095b0000256c, 0x1db8001db8001db8001db8000001db9db9db85538aa7154e00005538aa700002a9c5538aa70000, 0x1c90001c90001c90000001c91c9000015302a6054c000000002a60000000015300000000, 0x176d76c00000000176c00176d76c00176c00176cc5a8000316a62d4c5a8000316a62d400018b5316a, 0x164400000000000164400164564400164400000085a0000216842d000000002168000000000002168, 0x15280000000015280015280000015280015284528000114a000045280000000229400008a50000, 0x140000140000000140000000005200000148000000000000000000000000000000, 0xbfcbfc000bfc000000000000bfc000000bfcbfc0001a130000684cd099a133426684cd099a133426, 0xad4000000ad4000000000000ad4000000ad400000012120000484800012122424000090900002424, 0x9b80009b80000000000000000000009b89b80000a03000000005018a030000280c5018a030000, 0x89000000000000000000000089000000002020000000000002020000000010100000000, 0x36c36c00000000000000000036c00000000036c000000000006044c0880003022604400018113022, 0x24400000000000000000000024400000000000000000000000404000000002020000000000002020, 0x12800000000000000000000000000000012800000000000000040080000000200400008010000, 0x0]
+def lz (Z : ℕ) : ℕ := Nat.land AA (Nat.land (survivingRows.getD (Z % 32) 0) (survivingCols.getD (Z / 32 % 32) 0))
+def mz (Z : ℕ) : ℕ := Nat.lor (lz Z) (Nat.shiftLeft (lz Z) NN)
 def tz (Z : ℕ) : ℕ := Nat.land TG (mz Z)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -4056,127 +4054,156 @@ lemma completePieces {T : List (Nat × Nat)} {Z K t H ph count : Nat}
     (cert : piece T Z K t H ph 0 count = true) : okS T Z K (t,H,ph) = true := by
   apply checkedInitialSets
   simpa only [piece, List.drop_zero, List.take_of_length_le size] using cert
-theorem allCheckedCons {α : Type} {p : α → Bool} {a : α} {xs : List α}
-    (head : p a = true) (tail : xs.all p = true) : (a :: xs).all p = true := by
-  rw [List.all_cons, head, tail]; rfl
+theorem runCertificates (T : List (Nat × Nat)) (Z L K : Nat) (budget : L - 1 = K)
+    (cs : List {r : Nat × Nat × Nat // okS T Z K r = true})
+    (prior : ∀ e ∈ T, Imp [] e.1 e.2)
+    (covered : okP T Z L (cs.map Subtype.val) = true) : Imp [] Z L := by
+  refine imp_run (cs.map Subtype.val) prior covered ?_
+  rw [budget]
+  apply List.all_eq_true.mpr
+  intro p hp
+  obtain ⟨entry, _, rfl⟩ := List.mem_map.mp hp
+  exact entry.property
+
+theorem mergeSegments {T : List (Nat × Nat)} {Z K t H ph : Nat}
+    (lo m hi n total : Nat) (adjacent : lo + m = hi) (lengths : m + n = total)
+    (left : piece T Z K t H ph lo m = true) (right : piece T Z K t H ph hi n = true) :
+    piece T Z K t H ph lo total = true := by
+  subst hi
+  subst total
+  exact joinPieces left right
+
+theorem projectedGateCheck (z b : Nat) (Q : List (Nat × Nat))
+    (cert : okE [] Q (z,b) = true) (prior : ∀ e ∈ Q, Imp [] e.1 e.2) : Imp [] z b :=
+  imp_okE (E := []) (e := (z,b)) (Q := Q) (Or.inl rfl) cert prior
+
+theorem projectedDone : ∀ e ∈ ([] : List (Nat × Nat)), Imp [] e.1 e.2 := by simp
+
+theorem projectedCons (z k : Nat) {rest : List (Nat × Nat)} (one : Imp [] z k)
+    (later : ∀ e ∈ rest, Imp [] e.1 e.2) : ∀ e ∈ (z,k) :: rest, Imp [] e.1 e.2 := by
+  intro e he
+  rcases List.mem_cons.mp he with h | h
+  · subst e; exact one
+  · exact later e h
+
 def qs547 : List (Nat × Nat) := []
 lemma hq547 : ∀ e ∈ qs547, Imp [] e.1 e.2 := by
   simp [qs547]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v547 : Imp [] 547 6 := imp_okE (e := (547,6)) (E := []) (Q := qs547) (Or.inl rfl) (by decide +kernel) hq547
+def v547 : Imp [] 547 6 := projectedGateCheck 547 6 qs547 (by decide +kernel) hq547
 
 def qs549 : List (Nat × Nat) := []
 lemma hq549 : ∀ e ∈ qs549, Imp [] e.1 e.2 := by
   simp [qs549]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v549 : Imp [] 549 6 := imp_okE (e := (549,6)) (E := []) (Q := qs549) (Or.inl rfl) (by decide +kernel) hq549
+def v549 : Imp [] 549 6 := projectedGateCheck 549 6 qs549 (by decide +kernel) hq549
 
 def qs550 : List (Nat × Nat) := []
 lemma hq550 : ∀ e ∈ qs550, Imp [] e.1 e.2 := by
   simp [qs550]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v550 : Imp [] 550 6 := imp_okE (e := (550,6)) (E := []) (Q := qs550) (Or.inl rfl) (by decide +kernel) hq550
+def v550 : Imp [] 550 6 := projectedGateCheck 550 6 qs550 (by decide +kernel) hq550
 
 def qs556 : List (Nat × Nat) := []
 lemma hq556 : ∀ e ∈ qs556, Imp [] e.1 e.2 := by
   simp [qs556]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v556 : Imp [] 556 6 := imp_okE (e := (556,6)) (E := []) (Q := qs556) (Or.inl rfl) (by decide +kernel) hq556
+def v556 : Imp [] 556 6 := projectedGateCheck 556 6 qs556 (by decide +kernel) hq556
 
 def qs564 : List (Nat × Nat) := []
 lemma hq564 : ∀ e ∈ qs564, Imp [] e.1 e.2 := by
   simp [qs564]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v564 : Imp [] 564 6 := imp_okE (e := (564,6)) (E := []) (Q := qs564) (Or.inl rfl) (by decide +kernel) hq564
+def v564 : Imp [] 564 6 := projectedGateCheck 564 6 qs564 (by decide +kernel) hq564
 
 def qs579 : List (Nat × Nat) := []
 lemma hq579 : ∀ e ∈ qs579, Imp [] e.1 e.2 := by
   simp [qs579]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v579 : Imp [] 579 6 := imp_okE (e := (579,6)) (E := []) (Q := qs579) (Or.inl rfl) (by decide +kernel) hq579
+def v579 : Imp [] 579 6 := projectedGateCheck 579 6 qs579 (by decide +kernel) hq579
 
 def qs649 : List (Nat × Nat) := []
 lemma hq649 : ∀ e ∈ qs649, Imp [] e.1 e.2 := by
   simp [qs649]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v649 : Imp [] 649 6 := imp_okE (e := (649,6)) (E := []) (Q := qs649) (Or.inl rfl) (by decide +kernel) hq649
+def v649 : Imp [] 649 6 := projectedGateCheck 649 6 qs649 (by decide +kernel) hq649
 
 def qs650 : List (Nat × Nat) := []
 lemma hq650 : ∀ e ∈ qs650, Imp [] e.1 e.2 := by
   simp [qs650]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v650 : Imp [] 650 6 := imp_okE (e := (650,6)) (E := []) (Q := qs650) (Or.inl rfl) (by decide +kernel) hq650
+def v650 : Imp [] 650 6 := projectedGateCheck 650 6 qs650 (by decide +kernel) hq650
 
 def qs773 : List (Nat × Nat) := []
 lemma hq773 : ∀ e ∈ qs773, Imp [] e.1 e.2 := by
   simp [qs773]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v773 : Imp [] 773 6 := imp_okE (e := (773,6)) (E := []) (Q := qs773) (Or.inl rfl) (by decide +kernel) hq773
+def v773 : Imp [] 773 6 := projectedGateCheck 773 6 qs773 (by decide +kernel) hq773
 
 def qs774 : List (Nat × Nat) := []
 lemma hq774 : ∀ e ∈ qs774, Imp [] e.1 e.2 := by
   simp [qs774]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v774 : Imp [] 774 6 := imp_okE (e := (774,6)) (E := []) (Q := qs774) (Or.inl rfl) (by decide +kernel) hq774
+def v774 : Imp [] 774 6 := projectedGateCheck 774 6 qs774 (by decide +kernel) hq774
 
 def qs780 : List (Nat × Nat) := []
 lemma hq780 : ∀ e ∈ qs780, Imp [] e.1 e.2 := by
   simp [qs780]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v780 : Imp [] 780 6 := imp_okE (e := (780,6)) (E := []) (Q := qs780) (Or.inl rfl) (by decide +kernel) hq780
+def v780 : Imp [] 780 6 := projectedGateCheck 780 6 qs780 (by decide +kernel) hq780
 
 def qs788 : List (Nat × Nat) := []
 lemma hq788 : ∀ e ∈ qs788, Imp [] e.1 e.2 := by
   simp [qs788]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v788 : Imp [] 788 6 := imp_okE (e := (788,6)) (E := []) (Q := qs788) (Or.inl rfl) (by decide +kernel) hq788
+def v788 : Imp [] 788 6 := projectedGateCheck 788 6 qs788 (by decide +kernel) hq788
 
 def qs35 : List (Nat × Nat) := []
 lemma hq35 : ∀ e ∈ qs35, Imp [] e.1 e.2 := by
   simp [qs35]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v35 : Imp [] 35 7 := imp_okE (e := (35,7)) (E := []) (Q := qs35) (Or.inl rfl) (by decide +kernel) hq35
+def v35 : Imp [] 35 7 := projectedGateCheck 35 7 qs35 (by decide +kernel) hq35
 
 def qs37 : List (Nat × Nat) := []
 lemma hq37 : ∀ e ∈ qs37, Imp [] e.1 e.2 := by
   simp [qs37]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v37 : Imp [] 37 7 := imp_okE (e := (37,7)) (E := []) (Q := qs37) (Or.inl rfl) (by decide +kernel) hq37
+def v37 : Imp [] 37 7 := projectedGateCheck 37 7 qs37 (by decide +kernel) hq37
 
 def qs38 : List (Nat × Nat) := []
 lemma hq38 : ∀ e ∈ qs38, Imp [] e.1 e.2 := by
   simp [qs38]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v38 : Imp [] 38 7 := imp_okE (e := (38,7)) (E := []) (Q := qs38) (Or.inl rfl) (by decide +kernel) hq38
+def v38 : Imp [] 38 7 := projectedGateCheck 38 7 qs38 (by decide +kernel) hq38
 
 def qs42 : List (Nat × Nat) := []
 lemma hq42 : ∀ e ∈ qs42, Imp [] e.1 e.2 := by
   simp [qs42]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v42 : Imp [] 42 7 := imp_okE (e := (42,7)) (E := []) (Q := qs42) (Or.inl rfl) (by decide +kernel) hq42
+def v42 : Imp [] 42 7 := projectedGateCheck 42 7 qs42 (by decide +kernel) hq42
 
 def qs49 : List (Nat × Nat) := []
 lemma hq49 : ∀ e ∈ qs49, Imp [] e.1 e.2 := by
   simp [qs49]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v49 : Imp [] 49 7 := imp_okE (e := (49,7)) (E := []) (Q := qs49) (Or.inl rfl) (by decide +kernel) hq49
+def v49 : Imp [] 49 7 := projectedGateCheck 49 7 qs49 (by decide +kernel) hq49
 
 def qs52 : List (Nat × Nat) := [(564,6)]
 lemma hq52 : ∀ e ∈ qs52, Imp [] e.1 e.2 := by
@@ -4186,42 +4213,42 @@ lemma hq52 : ∀ e ∈ qs52, Imp [] e.1 e.2 := by
   · exact v564
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v52 : Imp [] 52 6 := imp_okE (e := (52,6)) (E := []) (Q := qs52) (Or.inl rfl) (by decide +kernel) hq52
+def v52 : Imp [] 52 6 := projectedGateCheck 52 6 qs52 (by decide +kernel) hq52
 
 def qs67 : List (Nat × Nat) := []
 lemma hq67 : ∀ e ∈ qs67, Imp [] e.1 e.2 := by
   simp [qs67]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v67 : Imp [] 67 7 := imp_okE (e := (67,7)) (E := []) (Q := qs67) (Or.inl rfl) (by decide +kernel) hq67
+def v67 : Imp [] 67 7 := projectedGateCheck 67 7 qs67 (by decide +kernel) hq67
 
 def qs69 : List (Nat × Nat) := []
 lemma hq69 : ∀ e ∈ qs69, Imp [] e.1 e.2 := by
   simp [qs69]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v69 : Imp [] 69 7 := imp_okE (e := (69,7)) (E := []) (Q := qs69) (Or.inl rfl) (by decide +kernel) hq69
+def v69 : Imp [] 69 7 := projectedGateCheck 69 7 qs69 (by decide +kernel) hq69
 
 def qs131 : List (Nat × Nat) := []
 lemma hq131 : ∀ e ∈ qs131, Imp [] e.1 e.2 := by
   simp [qs131]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v131 : Imp [] 131 6 := imp_okE (e := (131,6)) (E := []) (Q := qs131) (Or.inl rfl) (by decide +kernel) hq131
+def v131 : Imp [] 131 6 := projectedGateCheck 131 6 qs131 (by decide +kernel) hq131
 
 def qs133 : List (Nat × Nat) := []
 lemma hq133 : ∀ e ∈ qs133, Imp [] e.1 e.2 := by
   simp [qs133]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v133 : Imp [] 133 6 := imp_okE (e := (133,6)) (E := []) (Q := qs133) (Or.inl rfl) (by decide +kernel) hq133
+def v133 : Imp [] 133 6 := projectedGateCheck 133 6 qs133 (by decide +kernel) hq133
 
 def qs134 : List (Nat × Nat) := []
 lemma hq134 : ∀ e ∈ qs134, Imp [] e.1 e.2 := by
   simp [qs134]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v134 : Imp [] 134 6 := imp_okE (e := (134,6)) (E := []) (Q := qs134) (Or.inl rfl) (by decide +kernel) hq134
+def v134 : Imp [] 134 6 := projectedGateCheck 134 6 qs134 (by decide +kernel) hq134
 
 def qs137 : List (Nat × Nat) := [(649,6)]
 lemma hq137 : ∀ e ∈ qs137, Imp [] e.1 e.2 := by
@@ -4231,7 +4258,7 @@ lemma hq137 : ∀ e ∈ qs137, Imp [] e.1 e.2 := by
   · exact v649
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v137 : Imp [] 137 6 := imp_okE (e := (137,6)) (E := []) (Q := qs137) (Or.inl rfl) (by decide +kernel) hq137
+def v137 : Imp [] 137 6 := projectedGateCheck 137 6 qs137 (by decide +kernel) hq137
 
 def qs138 : List (Nat × Nat) := [(650,6)]
 lemma hq138 : ∀ e ∈ qs138, Imp [] e.1 e.2 := by
@@ -4241,28 +4268,28 @@ lemma hq138 : ∀ e ∈ qs138, Imp [] e.1 e.2 := by
   · exact v650
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v138 : Imp [] 138 6 := imp_okE (e := (138,6)) (E := []) (Q := qs138) (Or.inl rfl) (by decide +kernel) hq138
+def v138 : Imp [] 138 6 := projectedGateCheck 138 6 qs138 (by decide +kernel) hq138
 
 def qs148 : List (Nat × Nat) := []
 lemma hq148 : ∀ e ∈ qs148, Imp [] e.1 e.2 := by
   simp [qs148]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v148 : Imp [] 148 6 := imp_okE (e := (148,6)) (E := []) (Q := qs148) (Or.inl rfl) (by decide +kernel) hq148
+def v148 : Imp [] 148 6 := projectedGateCheck 148 6 qs148 (by decide +kernel) hq148
 
 def qs259 : List (Nat × Nat) := []
 lemma hq259 : ∀ e ∈ qs259, Imp [] e.1 e.2 := by
   simp [qs259]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v259 : Imp [] 259 6 := imp_okE (e := (259,6)) (E := []) (Q := qs259) (Or.inl rfl) (by decide +kernel) hq259
+def v259 : Imp [] 259 6 := projectedGateCheck 259 6 qs259 (by decide +kernel) hq259
 
 def qs261 : List (Nat × Nat) := []
 lemma hq261 : ∀ e ∈ qs261, Imp [] e.1 e.2 := by
   simp [qs261]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v261 : Imp [] 261 7 := imp_okE (e := (261,7)) (E := []) (Q := qs261) (Or.inl rfl) (by decide +kernel) hq261
+def v261 : Imp [] 261 7 := projectedGateCheck 261 7 qs261 (by decide +kernel) hq261
 
 def qs262 : List (Nat × Nat) := [(774,6)]
 lemma hq262 : ∀ e ∈ qs262, Imp [] e.1 e.2 := by
@@ -4272,14 +4299,14 @@ lemma hq262 : ∀ e ∈ qs262, Imp [] e.1 e.2 := by
   · exact v774
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v262 : Imp [] 262 6 := imp_okE (e := (262,6)) (E := []) (Q := qs262) (Or.inl rfl) (by decide +kernel) hq262
+def v262 : Imp [] 262 6 := projectedGateCheck 262 6 qs262 (by decide +kernel) hq262
 
 def qs266 : List (Nat × Nat) := []
 lemma hq266 : ∀ e ∈ qs266, Imp [] e.1 e.2 := by
   simp [qs266]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v266 : Imp [] 266 6 := imp_okE (e := (266,6)) (E := []) (Q := qs266) (Or.inl rfl) (by decide +kernel) hq266
+def v266 : Imp [] 266 6 := projectedGateCheck 266 6 qs266 (by decide +kernel) hq266
 
 def qs268 : List (Nat × Nat) := [(780,6)]
 lemma hq268 : ∀ e ∈ qs268, Imp [] e.1 e.2 := by
@@ -4289,21 +4316,21 @@ lemma hq268 : ∀ e ∈ qs268, Imp [] e.1 e.2 := by
   · exact v780
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v268 : Imp [] 268 6 := imp_okE (e := (268,6)) (E := []) (Q := qs268) (Or.inl rfl) (by decide +kernel) hq268
+def v268 : Imp [] 268 6 := projectedGateCheck 268 6 qs268 (by decide +kernel) hq268
 
 def qs276 : List (Nat × Nat) := []
 lemma hq276 : ∀ e ∈ qs276, Imp [] e.1 e.2 := by
   simp [qs276]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v276 : Imp [] 276 7 := imp_okE (e := (276,7)) (E := []) (Q := qs276) (Or.inl rfl) (by decide +kernel) hq276
+def v276 : Imp [] 276 7 := projectedGateCheck 276 7 qs276 (by decide +kernel) hq276
 
 def qs280 : List (Nat × Nat) := []
 lemma hq280 : ∀ e ∈ qs280, Imp [] e.1 e.2 := by
   simp [qs280]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v280 : Imp [] 280 6 := imp_okE (e := (280,6)) (E := []) (Q := qs280) (Or.inl rfl) (by decide +kernel) hq280
+def v280 : Imp [] 280 6 := projectedGateCheck 280 6 qs280 (by decide +kernel) hq280
 
 def qs515 : List (Nat × Nat) := [(547,6)]
 lemma hq515 : ∀ e ∈ qs515, Imp [] e.1 e.2 := by
@@ -4313,84 +4340,84 @@ lemma hq515 : ∀ e ∈ qs515, Imp [] e.1 e.2 := by
   · exact v547
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v515 : Imp [] 515 6 := imp_okE (e := (515,6)) (E := []) (Q := qs515) (Or.inl rfl) (by decide +kernel) hq515
+def v515 : Imp [] 515 6 := projectedGateCheck 515 6 qs515 (by decide +kernel) hq515
 
 def qs517 : List (Nat × Nat) := []
 lemma hq517 : ∀ e ∈ qs517, Imp [] e.1 e.2 := by
   simp [qs517]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v517 : Imp [] 517 7 := imp_okE (e := (517,7)) (E := []) (Q := qs517) (Or.inl rfl) (by decide +kernel) hq517
+def v517 : Imp [] 517 7 := projectedGateCheck 517 7 qs517 (by decide +kernel) hq517
 
 def qs518 : List (Nat × Nat) := []
 lemma hq518 : ∀ e ∈ qs518, Imp [] e.1 e.2 := by
   simp [qs518]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v518 : Imp [] 518 7 := imp_okE (e := (518,7)) (E := []) (Q := qs518) (Or.inl rfl) (by decide +kernel) hq518
+def v518 : Imp [] 518 7 := projectedGateCheck 518 7 qs518 (by decide +kernel) hq518
 
 def qs521 : List (Nat × Nat) := []
 lemma hq521 : ∀ e ∈ qs521, Imp [] e.1 e.2 := by
   simp [qs521]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v521 : Imp [] 521 7 := imp_okE (e := (521,7)) (E := []) (Q := qs521) (Or.inl rfl) (by decide +kernel) hq521
+def v521 : Imp [] 521 7 := projectedGateCheck 521 7 qs521 (by decide +kernel) hq521
 
 def qs522 : List (Nat × Nat) := []
 lemma hq522 : ∀ e ∈ qs522, Imp [] e.1 e.2 := by
   simp [qs522]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v522 : Imp [] 522 7 := imp_okE (e := (522,7)) (E := []) (Q := qs522) (Or.inl rfl) (by decide +kernel) hq522
+def v522 : Imp [] 522 7 := projectedGateCheck 522 7 qs522 (by decide +kernel) hq522
 
 def qs524 : List (Nat × Nat) := []
 lemma hq524 : ∀ e ∈ qs524, Imp [] e.1 e.2 := by
   simp [qs524]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v524 : Imp [] 524 7 := imp_okE (e := (524,7)) (E := []) (Q := qs524) (Or.inl rfl) (by decide +kernel) hq524
+def v524 : Imp [] 524 7 := projectedGateCheck 524 7 qs524 (by decide +kernel) hq524
 
 def qs529 : List (Nat × Nat) := []
 lemma hq529 : ∀ e ∈ qs529, Imp [] e.1 e.2 := by
   simp [qs529]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v529 : Imp [] 529 7 := imp_okE (e := (529,7)) (E := []) (Q := qs529) (Or.inl rfl) (by decide +kernel) hq529
+def v529 : Imp [] 529 7 := projectedGateCheck 529 7 qs529 (by decide +kernel) hq529
 
 def qs530 : List (Nat × Nat) := []
 lemma hq530 : ∀ e ∈ qs530, Imp [] e.1 e.2 := by
   simp [qs530]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v530 : Imp [] 530 6 := imp_okE (e := (530,6)) (E := []) (Q := qs530) (Or.inl rfl) (by decide +kernel) hq530
+def v530 : Imp [] 530 6 := projectedGateCheck 530 6 qs530 (by decide +kernel) hq530
 
 def qs532 : List (Nat × Nat) := []
 lemma hq532 : ∀ e ∈ qs532, Imp [] e.1 e.2 := by
   simp [qs532]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v532 : Imp [] 532 7 := imp_okE (e := (532,7)) (E := []) (Q := qs532) (Or.inl rfl) (by decide +kernel) hq532
+def v532 : Imp [] 532 7 := projectedGateCheck 532 7 qs532 (by decide +kernel) hq532
 
 def qs536 : List (Nat × Nat) := []
 lemma hq536 : ∀ e ∈ qs536, Imp [] e.1 e.2 := by
   simp [qs536]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v536 : Imp [] 536 6 := imp_okE (e := (536,6)) (E := []) (Q := qs536) (Or.inl rfl) (by decide +kernel) hq536
+def v536 : Imp [] 536 6 := projectedGateCheck 536 6 qs536 (by decide +kernel) hq536
 
 def qs545 : List (Nat × Nat) := []
 lemma hq545 : ∀ e ∈ qs545, Imp [] e.1 e.2 := by
   simp [qs545]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v545 : Imp [] 545 7 := imp_okE (e := (545,7)) (E := []) (Q := qs545) (Or.inl rfl) (by decide +kernel) hq545
+def v545 : Imp [] 545 7 := projectedGateCheck 545 7 qs545 (by decide +kernel) hq545
 
 def qs546 : List (Nat × Nat) := []
 lemma hq546 : ∀ e ∈ qs546, Imp [] e.1 e.2 := by
   simp [qs546]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v546 : Imp [] 546 7 := imp_okE (e := (546,7)) (E := []) (Q := qs546) (Or.inl rfl) (by decide +kernel) hq546
+def v546 : Imp [] 546 7 := projectedGateCheck 546 7 qs546 (by decide +kernel) hq546
 
 def qs548 : List (Nat × Nat) := [(549,6),(550,6),(556,6),(564,6)]
 lemma hq548 : ∀ e ∈ qs548, Imp [] e.1 e.2 := by
@@ -4403,21 +4430,21 @@ lemma hq548 : ∀ e ∈ qs548, Imp [] e.1 e.2 := by
   · exact v564
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v548 : Imp [] 548 8 := imp_okE (e := (548,8)) (E := []) (Q := qs548) (Or.inl rfl) (by decide +kernel) hq548
+def v548 : Imp [] 548 8 := projectedGateCheck 548 8 qs548 (by decide +kernel) hq548
 
 def qs552 : List (Nat × Nat) := []
 lemma hq552 : ∀ e ∈ qs552, Imp [] e.1 e.2 := by
   simp [qs552]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v552 : Imp [] 552 7 := imp_okE (e := (552,7)) (E := []) (Q := qs552) (Or.inl rfl) (by decide +kernel) hq552
+def v552 : Imp [] 552 7 := projectedGateCheck 552 7 qs552 (by decide +kernel) hq552
 
 def qs560 : List (Nat × Nat) := []
 lemma hq560 : ∀ e ∈ qs560, Imp [] e.1 e.2 := by
   simp [qs560]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v560 : Imp [] 560 7 := imp_okE (e := (560,7)) (E := []) (Q := qs560) (Or.inl rfl) (by decide +kernel) hq560
+def v560 : Imp [] 560 7 := projectedGateCheck 560 7 qs560 (by decide +kernel) hq560
 
 def qs577 : List (Nat × Nat) := [(579,6)]
 lemma hq577 : ∀ e ∈ qs577, Imp [] e.1 e.2 := by
@@ -4427,84 +4454,84 @@ lemma hq577 : ∀ e ∈ qs577, Imp [] e.1 e.2 := by
   · exact v579
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v577 : Imp [] 577 6 := imp_okE (e := (577,6)) (E := []) (Q := qs577) (Or.inl rfl) (by decide +kernel) hq577
+def v577 : Imp [] 577 6 := projectedGateCheck 577 6 qs577 (by decide +kernel) hq577
 
 def qs578 : List (Nat × Nat) := []
 lemma hq578 : ∀ e ∈ qs578, Imp [] e.1 e.2 := by
   simp [qs578]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v578 : Imp [] 578 7 := imp_okE (e := (578,7)) (E := []) (Q := qs578) (Or.inl rfl) (by decide +kernel) hq578
+def v578 : Imp [] 578 7 := projectedGateCheck 578 7 qs578 (by decide +kernel) hq578
 
 def qs580 : List (Nat × Nat) := []
 lemma hq580 : ∀ e ∈ qs580, Imp [] e.1 e.2 := by
   simp [qs580]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v580 : Imp [] 580 7 := imp_okE (e := (580,7)) (E := []) (Q := qs580) (Or.inl rfl) (by decide +kernel) hq580
+def v580 : Imp [] 580 7 := projectedGateCheck 580 7 qs580 (by decide +kernel) hq580
 
 def qs584 : List (Nat × Nat) := []
 lemma hq584 : ∀ e ∈ qs584, Imp [] e.1 e.2 := by
   simp [qs584]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v584 : Imp [] 584 6 := imp_okE (e := (584,6)) (E := []) (Q := qs584) (Or.inl rfl) (by decide +kernel) hq584
+def v584 : Imp [] 584 6 := projectedGateCheck 584 6 qs584 (by decide +kernel) hq584
 
 def qs592 : List (Nat × Nat) := []
 lemma hq592 : ∀ e ∈ qs592, Imp [] e.1 e.2 := by
   simp [qs592]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v592 : Imp [] 592 6 := imp_okE (e := (592,6)) (E := []) (Q := qs592) (Or.inl rfl) (by decide +kernel) hq592
+def v592 : Imp [] 592 6 := projectedGateCheck 592 6 qs592 (by decide +kernel) hq592
 
 def qs641 : List (Nat × Nat) := []
 lemma hq641 : ∀ e ∈ qs641, Imp [] e.1 e.2 := by
   simp [qs641]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v641 : Imp [] 641 7 := imp_okE (e := (641,7)) (E := []) (Q := qs641) (Or.inl rfl) (by decide +kernel) hq641
+def v641 : Imp [] 641 7 := projectedGateCheck 641 7 qs641 (by decide +kernel) hq641
 
 def qs642 : List (Nat × Nat) := []
 lemma hq642 : ∀ e ∈ qs642, Imp [] e.1 e.2 := by
   simp [qs642]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v642 : Imp [] 642 7 := imp_okE (e := (642,7)) (E := []) (Q := qs642) (Or.inl rfl) (by decide +kernel) hq642
+def v642 : Imp [] 642 7 := projectedGateCheck 642 7 qs642 (by decide +kernel) hq642
 
 def qs644 : List (Nat × Nat) := []
 lemma hq644 : ∀ e ∈ qs644, Imp [] e.1 e.2 := by
   simp [qs644]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v644 : Imp [] 644 6 := imp_okE (e := (644,6)) (E := []) (Q := qs644) (Or.inl rfl) (by decide +kernel) hq644
+def v644 : Imp [] 644 6 := projectedGateCheck 644 6 qs644 (by decide +kernel) hq644
 
 def qs648 : List (Nat × Nat) := []
 lemma hq648 : ∀ e ∈ qs648, Imp [] e.1 e.2 := by
   simp [qs648]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v648 : Imp [] 648 7 := imp_okE (e := (648,7)) (E := []) (Q := qs648) (Or.inl rfl) (by decide +kernel) hq648
+def v648 : Imp [] 648 7 := projectedGateCheck 648 7 qs648 (by decide +kernel) hq648
 
 def qs656 : List (Nat × Nat) := []
 lemma hq656 : ∀ e ∈ qs656, Imp [] e.1 e.2 := by
   simp [qs656]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v656 : Imp [] 656 6 := imp_okE (e := (656,6)) (E := []) (Q := qs656) (Or.inl rfl) (by decide +kernel) hq656
+def v656 : Imp [] 656 6 := projectedGateCheck 656 6 qs656 (by decide +kernel) hq656
 
 def qs769 : List (Nat × Nat) := []
 lemma hq769 : ∀ e ∈ qs769, Imp [] e.1 e.2 := by
   simp [qs769]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v769 : Imp [] 769 7 := imp_okE (e := (769,7)) (E := []) (Q := qs769) (Or.inl rfl) (by decide +kernel) hq769
+def v769 : Imp [] 769 7 := projectedGateCheck 769 7 qs769 (by decide +kernel) hq769
 
 def qs770 : List (Nat × Nat) := []
 lemma hq770 : ∀ e ∈ qs770, Imp [] e.1 e.2 := by
   simp [qs770]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v770 : Imp [] 770 7 := imp_okE (e := (770,7)) (E := []) (Q := qs770) (Or.inl rfl) (by decide +kernel) hq770
+def v770 : Imp [] 770 7 := projectedGateCheck 770 7 qs770 (by decide +kernel) hq770
 
 def qs772 : List (Nat × Nat) := [(773,6),(774,6),(780,6),(788,6)]
 lemma hq772 : ∀ e ∈ qs772, Imp [] e.1 e.2 := by
@@ -4517,28 +4544,28 @@ lemma hq772 : ∀ e ∈ qs772, Imp [] e.1 e.2 := by
   · exact v788
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v772 : Imp [] 772 8 := imp_okE (e := (772,8)) (E := []) (Q := qs772) (Or.inl rfl) (by decide +kernel) hq772
+def v772 : Imp [] 772 8 := projectedGateCheck 772 8 qs772 (by decide +kernel) hq772
 
 def qs776 : List (Nat × Nat) := []
 lemma hq776 : ∀ e ∈ qs776, Imp [] e.1 e.2 := by
   simp [qs776]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v776 : Imp [] 776 7 := imp_okE (e := (776,7)) (E := []) (Q := qs776) (Or.inl rfl) (by decide +kernel) hq776
+def v776 : Imp [] 776 7 := projectedGateCheck 776 7 qs776 (by decide +kernel) hq776
 
 def qs784 : List (Nat × Nat) := []
 lemma hq784 : ∀ e ∈ qs784, Imp [] e.1 e.2 := by
   simp [qs784]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v784 : Imp [] 784 7 := imp_okE (e := (784,7)) (E := []) (Q := qs784) (Or.inl rfl) (by decide +kernel) hq784
+def v784 : Imp [] 784 7 := projectedGateCheck 784 7 qs784 (by decide +kernel) hq784
 
 def qs800 : List (Nat × Nat) := []
 lemma hq800 : ∀ e ∈ qs800, Imp [] e.1 e.2 := by
   simp [qs800]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v800 : Imp [] 800 6 := imp_okE (e := (800,6)) (E := []) (Q := qs800) (Or.inl rfl) (by decide +kernel) hq800
+def v800 : Imp [] 800 6 := projectedGateCheck 800 6 qs800 (by decide +kernel) hq800
 
 def qs3 : List (Nat × Nat) := [(35,7)]
 lemma hq3 : ∀ e ∈ qs3, Imp [] e.1 e.2 := by
@@ -4548,7 +4575,7 @@ lemma hq3 : ∀ e ∈ qs3, Imp [] e.1 e.2 := by
   · exact v35
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v3 : Imp [] 3 7 := imp_okE (e := (3,7)) (E := []) (Q := qs3) (Or.inl rfl) (by decide +kernel) hq3
+def v3 : Imp [] 3 7 := projectedGateCheck 3 7 qs3 (by decide +kernel) hq3
 
 def qs5 : List (Nat × Nat) := [(37,7),(69,7),(261,7),(517,7),(133,6)]
 lemma hq5 : ∀ e ∈ qs5, Imp [] e.1 e.2 := by
@@ -4562,7 +4589,7 @@ lemma hq5 : ∀ e ∈ qs5, Imp [] e.1 e.2 := by
   · exact v133
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v5 : Imp [] 5 8 := imp_okE (e := (5,8)) (E := []) (Q := qs5) (Or.inl rfl) (by decide +kernel) hq5
+def v5 : Imp [] 5 8 := projectedGateCheck 5 8 qs5 (by decide +kernel) hq5
 
 def qs6 : List (Nat × Nat) := [(38,7),(518,7),(134,6),(262,6)]
 lemma hq6 : ∀ e ∈ qs6, Imp [] e.1 e.2 := by
@@ -4575,7 +4602,7 @@ lemma hq6 : ∀ e ∈ qs6, Imp [] e.1 e.2 := by
   · exact v262
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v6 : Imp [] 6 8 := imp_okE (e := (6,8)) (E := []) (Q := qs6) (Or.inl rfl) (by decide +kernel) hq6
+def v6 : Imp [] 6 8 := projectedGateCheck 6 8 qs6 (by decide +kernel) hq6
 
 def qs9 : List (Nat × Nat) := [(521,7)]
 lemma hq9 : ∀ e ∈ qs9, Imp [] e.1 e.2 := by
@@ -4585,7 +4612,7 @@ lemma hq9 : ∀ e ∈ qs9, Imp [] e.1 e.2 := by
   · exact v521
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v9 : Imp [] 9 7 := imp_okE (e := (9,7)) (E := []) (Q := qs9) (Or.inl rfl) (by decide +kernel) hq9
+def v9 : Imp [] 9 7 := projectedGateCheck 9 7 qs9 (by decide +kernel) hq9
 
 def qs10 : List (Nat × Nat) := [(42,7),(522,7),(138,6),(266,6)]
 lemma hq10 : ∀ e ∈ qs10, Imp [] e.1 e.2 := by
@@ -4598,7 +4625,7 @@ lemma hq10 : ∀ e ∈ qs10, Imp [] e.1 e.2 := by
   · exact v266
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v10 : Imp [] 10 8 := imp_okE (e := (10,8)) (E := []) (Q := qs10) (Or.inl rfl) (by decide +kernel) hq10
+def v10 : Imp [] 10 8 := projectedGateCheck 10 8 qs10 (by decide +kernel) hq10
 
 def qs12 : List (Nat × Nat) := [(524,7)]
 lemma hq12 : ∀ e ∈ qs12, Imp [] e.1 e.2 := by
@@ -4608,7 +4635,7 @@ lemma hq12 : ∀ e ∈ qs12, Imp [] e.1 e.2 := by
   · exact v524
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v12 : Imp [] 12 7 := imp_okE (e := (12,7)) (E := []) (Q := qs12) (Or.inl rfl) (by decide +kernel) hq12
+def v12 : Imp [] 12 7 := projectedGateCheck 12 7 qs12 (by decide +kernel) hq12
 
 def qs17 : List (Nat × Nat) := [(49,7),(529,7)]
 lemma hq17 : ∀ e ∈ qs17, Imp [] e.1 e.2 := by
@@ -4619,7 +4646,7 @@ lemma hq17 : ∀ e ∈ qs17, Imp [] e.1 e.2 := by
   · exact v529
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v17 : Imp [] 17 8 := imp_okE (e := (17,8)) (E := []) (Q := qs17) (Or.inl rfl) (by decide +kernel) hq17
+def v17 : Imp [] 17 8 := projectedGateCheck 17 8 qs17 (by decide +kernel) hq17
 
 def qs18 : List (Nat × Nat) := [(530,6)]
 lemma hq18 : ∀ e ∈ qs18, Imp [] e.1 e.2 := by
@@ -4629,7 +4656,7 @@ lemma hq18 : ∀ e ∈ qs18, Imp [] e.1 e.2 := by
   · exact v530
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v18 : Imp [] 18 6 := imp_okE (e := (18,6)) (E := []) (Q := qs18) (Or.inl rfl) (by decide +kernel) hq18
+def v18 : Imp [] 18 6 := projectedGateCheck 18 6 qs18 (by decide +kernel) hq18
 
 def qs20 : List (Nat × Nat) := [(276,7),(532,7),(52,6),(148,6)]
 lemma hq20 : ∀ e ∈ qs20, Imp [] e.1 e.2 := by
@@ -4642,7 +4669,7 @@ lemma hq20 : ∀ e ∈ qs20, Imp [] e.1 e.2 := by
   · exact v148
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v20 : Imp [] 20 8 := imp_okE (e := (20,8)) (E := []) (Q := qs20) (Or.inl rfl) (by decide +kernel) hq20
+def v20 : Imp [] 20 8 := projectedGateCheck 20 8 qs20 (by decide +kernel) hq20
 
 def qs24 : List (Nat × Nat) := [(280,6)]
 lemma hq24 : ∀ e ∈ qs24, Imp [] e.1 e.2 := by
@@ -4652,7 +4679,7 @@ lemma hq24 : ∀ e ∈ qs24, Imp [] e.1 e.2 := by
   · exact v280
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v24 : Imp [] 24 6 := imp_okE (e := (24,6)) (E := []) (Q := qs24) (Or.inl rfl) (by decide +kernel) hq24
+def v24 : Imp [] 24 6 := projectedGateCheck 24 6 qs24 (by decide +kernel) hq24
 
 def qs33 : List (Nat × Nat) := [(35,7),(37,7),(49,7),(545,7)]
 lemma hq33 : ∀ e ∈ qs33, Imp [] e.1 e.2 := by
@@ -4665,7 +4692,7 @@ lemma hq33 : ∀ e ∈ qs33, Imp [] e.1 e.2 := by
   · exact v545
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v33 : Imp [] 33 8 := imp_okE (e := (33,8)) (E := []) (Q := qs33) (Or.inl rfl) (by decide +kernel) hq33
+def v33 : Imp [] 33 8 := projectedGateCheck 33 8 qs33 (by decide +kernel) hq33
 
 def qs34 : List (Nat × Nat) := [(35,7),(38,7),(42,7),(546,7)]
 lemma hq34 : ∀ e ∈ qs34, Imp [] e.1 e.2 := by
@@ -4678,7 +4705,7 @@ lemma hq34 : ∀ e ∈ qs34, Imp [] e.1 e.2 := by
   · exact v546
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v34 : Imp [] 34 8 := imp_okE (e := (34,8)) (E := []) (Q := qs34) (Or.inl rfl) (by decide +kernel) hq34
+def v34 : Imp [] 34 8 := projectedGateCheck 34 8 qs34 (by decide +kernel) hq34
 
 def qs36 : List (Nat × Nat) := [(548,8)]
 lemma hq36 : ∀ e ∈ qs36, Imp [] e.1 e.2 := by
@@ -4688,7 +4715,7 @@ lemma hq36 : ∀ e ∈ qs36, Imp [] e.1 e.2 := by
   · exact v548
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v36 : Imp [] 36 8 := imp_okE (e := (36,8)) (E := []) (Q := qs36) (Or.inl rfl) (by decide +kernel) hq36
+def v36 : Imp [] 36 8 := projectedGateCheck 36 8 qs36 (by decide +kernel) hq36
 
 def qs40 : List (Nat × Nat) := [(42,7)]
 lemma hq40 : ∀ e ∈ qs40, Imp [] e.1 e.2 := by
@@ -4698,7 +4725,7 @@ lemma hq40 : ∀ e ∈ qs40, Imp [] e.1 e.2 := by
   · exact v42
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v40 : Imp [] 40 7 := imp_okE (e := (40,7)) (E := []) (Q := qs40) (Or.inl rfl) (by decide +kernel) hq40
+def v40 : Imp [] 40 7 := projectedGateCheck 40 7 qs40 (by decide +kernel) hq40
 
 def qs48 : List (Nat × Nat) := [(49,7)]
 lemma hq48 : ∀ e ∈ qs48, Imp [] e.1 e.2 := by
@@ -4708,7 +4735,7 @@ lemma hq48 : ∀ e ∈ qs48, Imp [] e.1 e.2 := by
   · exact v49
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v48 : Imp [] 48 7 := imp_okE (e := (48,7)) (E := []) (Q := qs48) (Or.inl rfl) (by decide +kernel) hq48
+def v48 : Imp [] 48 7 := projectedGateCheck 48 7 qs48 (by decide +kernel) hq48
 
 def qs65 : List (Nat × Nat) := [(67,7)]
 lemma hq65 : ∀ e ∈ qs65, Imp [] e.1 e.2 := by
@@ -4718,7 +4745,7 @@ lemma hq65 : ∀ e ∈ qs65, Imp [] e.1 e.2 := by
   · exact v67
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v65 : Imp [] 65 7 := imp_okE (e := (65,7)) (E := []) (Q := qs65) (Or.inl rfl) (by decide +kernel) hq65
+def v65 : Imp [] 65 7 := projectedGateCheck 65 7 qs65 (by decide +kernel) hq65
 
 def qs66 : List (Nat × Nat) := [(67,7)]
 lemma hq66 : ∀ e ∈ qs66, Imp [] e.1 e.2 := by
@@ -4728,7 +4755,7 @@ lemma hq66 : ∀ e ∈ qs66, Imp [] e.1 e.2 := by
   · exact v67
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v66 : Imp [] 66 7 := imp_okE (e := (66,7)) (E := []) (Q := qs66) (Or.inl rfl) (by decide +kernel) hq66
+def v66 : Imp [] 66 7 := projectedGateCheck 66 7 qs66 (by decide +kernel) hq66
 
 def qs72 : List (Nat × Nat) := [(584,6)]
 lemma hq72 : ∀ e ∈ qs72, Imp [] e.1 e.2 := by
@@ -4738,7 +4765,7 @@ lemma hq72 : ∀ e ∈ qs72, Imp [] e.1 e.2 := by
   · exact v584
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v72 : Imp [] 72 6 := imp_okE (e := (72,6)) (E := []) (Q := qs72) (Or.inl rfl) (by decide +kernel) hq72
+def v72 : Imp [] 72 6 := projectedGateCheck 72 6 qs72 (by decide +kernel) hq72
 
 def qs80 : List (Nat × Nat) := [(592,6)]
 lemma hq80 : ∀ e ∈ qs80, Imp [] e.1 e.2 := by
@@ -4748,14 +4775,14 @@ lemma hq80 : ∀ e ∈ qs80, Imp [] e.1 e.2 := by
   · exact v592
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v80 : Imp [] 80 6 := imp_okE (e := (80,6)) (E := []) (Q := qs80) (Or.inl rfl) (by decide +kernel) hq80
+def v80 : Imp [] 80 6 := projectedGateCheck 80 6 qs80 (by decide +kernel) hq80
 
 def qs96 : List (Nat × Nat) := []
 lemma hq96 : ∀ e ∈ qs96, Imp [] e.1 e.2 := by
   simp [qs96]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v96 : Imp [] 96 6 := imp_okE (e := (96,6)) (E := []) (Q := qs96) (Or.inl rfl) (by decide +kernel) hq96
+def v96 : Imp [] 96 6 := projectedGateCheck 96 6 qs96 (by decide +kernel) hq96
 
 def qs129 : List (Nat × Nat) := [(641,7),(131,6),(133,6),(137,6)]
 lemma hq129 : ∀ e ∈ qs129, Imp [] e.1 e.2 := by
@@ -4768,7 +4795,7 @@ lemma hq129 : ∀ e ∈ qs129, Imp [] e.1 e.2 := by
   · exact v137
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v129 : Imp [] 129 8 := imp_okE (e := (129,8)) (E := []) (Q := qs129) (Or.inl rfl) (by decide +kernel) hq129
+def v129 : Imp [] 129 8 := projectedGateCheck 129 8 qs129 (by decide +kernel) hq129
 
 def qs130 : List (Nat × Nat) := [(642,7),(131,6),(134,6),(138,6)]
 lemma hq130 : ∀ e ∈ qs130, Imp [] e.1 e.2 := by
@@ -4781,7 +4808,7 @@ lemma hq130 : ∀ e ∈ qs130, Imp [] e.1 e.2 := by
   · exact v138
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v130 : Imp [] 130 8 := imp_okE (e := (130,8)) (E := []) (Q := qs130) (Or.inl rfl) (by decide +kernel) hq130
+def v130 : Imp [] 130 8 := projectedGateCheck 130 8 qs130 (by decide +kernel) hq130
 
 def qs132 : List (Nat × Nat) := [(133,6),(134,6),(148,6),(644,6)]
 lemma hq132 : ∀ e ∈ qs132, Imp [] e.1 e.2 := by
@@ -4794,7 +4821,7 @@ lemma hq132 : ∀ e ∈ qs132, Imp [] e.1 e.2 := by
   · exact v644
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v132 : Imp [] 132 8 := imp_okE (e := (132,8)) (E := []) (Q := qs132) (Or.inl rfl) (by decide +kernel) hq132
+def v132 : Imp [] 132 8 := projectedGateCheck 132 8 qs132 (by decide +kernel) hq132
 
 def qs136 : List (Nat × Nat) := [(648,7)]
 lemma hq136 : ∀ e ∈ qs136, Imp [] e.1 e.2 := by
@@ -4804,28 +4831,28 @@ lemma hq136 : ∀ e ∈ qs136, Imp [] e.1 e.2 := by
   · exact v648
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v136 : Imp [] 136 7 := imp_okE (e := (136,7)) (E := []) (Q := qs136) (Or.inl rfl) (by decide +kernel) hq136
+def v136 : Imp [] 136 7 := projectedGateCheck 136 7 qs136 (by decide +kernel) hq136
 
 def qs144 : List (Nat × Nat) := []
 lemma hq144 : ∀ e ∈ qs144, Imp [] e.1 e.2 := by
   simp [qs144]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v144 : Imp [] 144 7 := imp_okE (e := (144,7)) (E := []) (Q := qs144) (Or.inl rfl) (by decide +kernel) hq144
+def v144 : Imp [] 144 7 := projectedGateCheck 144 7 qs144 (by decide +kernel) hq144
 
 def qs160 : List (Nat × Nat) := []
 lemma hq160 : ∀ e ∈ qs160, Imp [] e.1 e.2 := by
   simp [qs160]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v160 : Imp [] 160 6 := imp_okE (e := (160,6)) (E := []) (Q := qs160) (Or.inl rfl) (by decide +kernel) hq160
+def v160 : Imp [] 160 6 := projectedGateCheck 160 6 qs160 (by decide +kernel) hq160
 
 def qs192 : List (Nat × Nat) := []
 lemma hq192 : ∀ e ∈ qs192, Imp [] e.1 e.2 := by
   simp [qs192]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v192 : Imp [] 192 6 := imp_okE (e := (192,6)) (E := []) (Q := qs192) (Or.inl rfl) (by decide +kernel) hq192
+def v192 : Imp [] 192 6 := projectedGateCheck 192 6 qs192 (by decide +kernel) hq192
 
 def qs257 : List (Nat × Nat) := [(261,7),(769,7),(259,6)]
 lemma hq257 : ∀ e ∈ qs257, Imp [] e.1 e.2 := by
@@ -4837,7 +4864,7 @@ lemma hq257 : ∀ e ∈ qs257, Imp [] e.1 e.2 := by
   · exact v259
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v257 : Imp [] 257 8 := imp_okE (e := (257,8)) (E := []) (Q := qs257) (Or.inl rfl) (by decide +kernel) hq257
+def v257 : Imp [] 257 8 := projectedGateCheck 257 8 qs257 (by decide +kernel) hq257
 
 def qs258 : List (Nat × Nat) := [(770,7),(259,6),(262,6),(266,6)]
 lemma hq258 : ∀ e ∈ qs258, Imp [] e.1 e.2 := by
@@ -4850,7 +4877,7 @@ lemma hq258 : ∀ e ∈ qs258, Imp [] e.1 e.2 := by
   · exact v266
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v258 : Imp [] 258 8 := imp_okE (e := (258,8)) (E := []) (Q := qs258) (Or.inl rfl) (by decide +kernel) hq258
+def v258 : Imp [] 258 8 := projectedGateCheck 258 8 qs258 (by decide +kernel) hq258
 
 def qs260 : List (Nat × Nat) := [(772,8)]
 lemma hq260 : ∀ e ∈ qs260, Imp [] e.1 e.2 := by
@@ -4860,7 +4887,7 @@ lemma hq260 : ∀ e ∈ qs260, Imp [] e.1 e.2 := by
   · exact v772
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v260 : Imp [] 260 8 := imp_okE (e := (260,8)) (E := []) (Q := qs260) (Or.inl rfl) (by decide +kernel) hq260
+def v260 : Imp [] 260 8 := projectedGateCheck 260 8 qs260 (by decide +kernel) hq260
 
 def qs264 : List (Nat × Nat) := [(776,7),(266,6),(268,6),(280,6)]
 lemma hq264 : ∀ e ∈ qs264, Imp [] e.1 e.2 := by
@@ -4873,7 +4900,7 @@ lemma hq264 : ∀ e ∈ qs264, Imp [] e.1 e.2 := by
   · exact v280
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v264 : Imp [] 264 8 := imp_okE (e := (264,8)) (E := []) (Q := qs264) (Or.inl rfl) (by decide +kernel) hq264
+def v264 : Imp [] 264 8 := projectedGateCheck 264 8 qs264 (by decide +kernel) hq264
 
 def qs272 : List (Nat × Nat) := [(276,7),(784,7),(280,6)]
 lemma hq272 : ∀ e ∈ qs272, Imp [] e.1 e.2 := by
@@ -4885,7 +4912,7 @@ lemma hq272 : ∀ e ∈ qs272, Imp [] e.1 e.2 := by
   · exact v280
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v272 : Imp [] 272 8 := imp_okE (e := (272,8)) (E := []) (Q := qs272) (Or.inl rfl) (by decide +kernel) hq272
+def v272 : Imp [] 272 8 := projectedGateCheck 272 8 qs272 (by decide +kernel) hq272
 
 def qs288 : List (Nat × Nat) := [(800,6)]
 lemma hq288 : ∀ e ∈ qs288, Imp [] e.1 e.2 := by
@@ -4895,14 +4922,14 @@ lemma hq288 : ∀ e ∈ qs288, Imp [] e.1 e.2 := by
   · exact v800
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v288 : Imp [] 288 6 := imp_okE (e := (288,6)) (E := []) (Q := qs288) (Or.inl rfl) (by decide +kernel) hq288
+def v288 : Imp [] 288 6 := projectedGateCheck 288 6 qs288 (by decide +kernel) hq288
 
 def qs384 : List (Nat × Nat) := []
 lemma hq384 : ∀ e ∈ qs384, Imp [] e.1 e.2 := by
   simp [qs384]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v384 : Imp [] 384 6 := imp_okE (e := (384,6)) (E := []) (Q := qs384) (Or.inl rfl) (by decide +kernel) hq384
+def v384 : Imp [] 384 6 := projectedGateCheck 384 6 qs384 (by decide +kernel) hq384
 
 def qs513 : List (Nat × Nat) := [(517,7),(521,7),(529,7),(545,7),(641,7),(769,7),(515,6),(577,6)]
 lemma hq513 : ∀ e ∈ qs513, Imp [] e.1 e.2 := by
@@ -4919,7 +4946,7 @@ lemma hq513 : ∀ e ∈ qs513, Imp [] e.1 e.2 := by
   · exact v577
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v513 : Imp [] 513 9 := imp_okE (e := (513,9)) (E := []) (Q := qs513) (Or.inl rfl) (by decide +kernel) hq513
+def v513 : Imp [] 513 9 := projectedGateCheck 513 9 qs513 (by decide +kernel) hq513
 
 def qs514 : List (Nat × Nat) := [(518,7),(522,7),(546,7),(578,7),(642,7),(770,7),(515,6),(530,6)]
 lemma hq514 : ∀ e ∈ qs514, Imp [] e.1 e.2 := by
@@ -4936,153 +4963,144 @@ lemma hq514 : ∀ e ∈ qs514, Imp [] e.1 e.2 := by
   · exact v530
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v514 : Imp [] 514 9 := imp_okE (e := (514,9)) (E := []) (Q := qs514) (Or.inl rfl) (by decide +kernel) hq514
+def v514 : Imp [] 514 9 := projectedGateCheck 514 9 qs514 (by decide +kernel) hq514
 
-def qs516 : List (Nat × Nat) := [(548,8),(772,8),(517,7),(518,7),(524,7),(532,7),(580,7)]
-lemma hq516 : ∀ e ∈ qs516, Imp [] e.1 e.2 := by
-  intro e he
-  simp only [qs516, List.mem_cons, List.not_mem_nil, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact v548
-  · exact v772
-  · exact v517
-  · exact v518
-  · exact v524
-  · exact v532
-  · exact v580
+def qs516 : List (Nat × Nat) := [(548,8), (772,8), (517,7), (518,7), (524,7), (532,7), (580,7), (549,6), (550,6), (556,6), (564,6), (644,6), (773,6), (774,6), (780,6), (788,6)]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma hq516 : ∀ e ∈ qs516, Imp [] e.1 e.2 :=
+  (projectedCons 548 8 v548 (projectedCons 772 8 v772 (projectedCons 517 7 v517 (projectedCons 518 7 v518 (projectedCons 524 7 v524 (projectedCons 532 7 v532 (projectedCons 580 7 v580 (projectedCons 549 6 v549 (projectedCons 550 6 v550 (projectedCons 556 6 v556 (projectedCons 564 6 v564 (projectedCons 644 6 v644 (projectedCons 773 6 v773 (projectedCons 774 6 v774 (projectedCons 780 6 v780 (projectedCons 788 6 v788 projectedDone))))))))))))))))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_0 : okS qs516 516 9 (0,FF,1) = true := by decide +kernel
+def u516_0 : okS qs516 516 9 (0,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_1 : okS qs516 516 9 (1,0x0,1) = true := by decide +kernel
+def u516_1 : okS qs516 516 9 (1,0x0,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_2 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 0 6 = true := by decide +kernel
+def u516_2 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 0 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_3 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 6 3 = true := by decide +kernel
+def u516_3 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 6 3 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_4 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 9 3 = true := by decide +kernel
+def u516_4 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 9 3 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_5 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 12 6 = true := by decide +kernel
+def u516_5 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 12 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_6 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 18 3 = true := by decide +kernel
+def u516_6 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 18 3 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_7 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 21 4 = true := by decide +kernel
+def u516_7 : piece qs516 516 9 1 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff 0 21 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_8 : okS qs516 516 9 (1,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0) = true := completePieces (count := 25) (by decide +kernel) (joinPieces (joinPieces u516_2 (joinPieces u516_3 u516_4)) (joinPieces u516_5 (joinPieces u516_6 u516_7)))
+def u516_8 : okS qs516 516 9 (1,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0) = true := completePieces (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff) (ph := 0) (count := 25) (by decide +kernel) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff) (ph := 0) 0 12 12 13 25 rfl rfl (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff) (ph := 0) 0 6 6 6 12 rfl rfl u516_2 (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff) (ph := 0) 6 3 9 3 6 rfl rfl u516_3 u516_4)) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff) (ph := 0) 12 6 18 7 13 rfl rfl u516_5 (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff) (ph := 0) 18 3 21 4 7 rfl rfl u516_6 u516_7)))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_9 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 0 6 = true := by decide +kernel
+def u516_9 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 0 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_10 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 6 1 = true := by decide +kernel
+def u516_10 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 6 1 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_11 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 7 2 = true := by decide +kernel
+def u516_11 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 7 2 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_12 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 9 3 = true := by decide +kernel
+def u516_12 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 9 3 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_13 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 12 6 = true := by decide +kernel
+def u516_13 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 12 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_14 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 18 3 = true := by decide +kernel
+def u516_14 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 18 3 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_15 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 21 4 = true := by decide +kernel
+def u516_15 : piece qs516 516 9 1 0x80000004000001010400000400400000000 0 21 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_16 : okS qs516 516 9 (1,0x80000004000001010400000400400000000,0) = true := completePieces (count := 25) (by decide +kernel) (joinPieces (joinPieces u516_9 (joinPieces (joinPieces u516_10 u516_11) u516_12)) (joinPieces u516_13 (joinPieces u516_14 u516_15)))
+def u516_16 : okS qs516 516 9 (1,0x80000004000001010400000400400000000,0) = true := completePieces (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x80000004000001010400000400400000000) (ph := 0) (count := 25) (by decide +kernel) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x80000004000001010400000400400000000) (ph := 0) 0 12 12 13 25 rfl rfl (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x80000004000001010400000400400000000) (ph := 0) 0 6 6 6 12 rfl rfl u516_9 (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x80000004000001010400000400400000000) (ph := 0) 6 3 9 3 6 rfl rfl (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x80000004000001010400000400400000000) (ph := 0) 6 1 7 2 3 rfl rfl u516_10 u516_11) u516_12)) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x80000004000001010400000400400000000) (ph := 0) 12 6 18 7 13 rfl rfl u516_13 (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x80000004000001010400000400400000000) (ph := 0) 18 3 21 4 7 rfl rfl u516_14 u516_15)))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_17 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 0 6 = true := by decide +kernel
+def u516_17 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 0 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_18 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 6 6 = true := by decide +kernel
+def u516_18 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 6 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_19 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 12 6 = true := by decide +kernel
+def u516_19 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 12 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_20 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 18 3 = true := by decide +kernel
+def u516_20 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 18 3 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_21 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 21 4 = true := by decide +kernel
+def u516_21 : piece qs516 516 9 1 0x8000000800000408008000080020000000 0 21 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_22 : okS qs516 516 9 (1,0x8000000800000408008000080020000000,0) = true := completePieces (count := 25) (by decide +kernel) (joinPieces (joinPieces u516_17 u516_18) (joinPieces u516_19 (joinPieces u516_20 u516_21)))
+def u516_22 : okS qs516 516 9 (1,0x8000000800000408008000080020000000,0) = true := completePieces (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x8000000800000408008000080020000000) (ph := 0) (count := 25) (by decide +kernel) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x8000000800000408008000080020000000) (ph := 0) 0 12 12 13 25 rfl rfl (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x8000000800000408008000080020000000) (ph := 0) 0 6 6 6 12 rfl rfl u516_17 u516_18) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x8000000800000408008000080020000000) (ph := 0) 12 6 18 7 13 rfl rfl u516_19 (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x8000000800000408008000080020000000) (ph := 0) 18 3 21 4 7 rfl rfl u516_20 u516_21)))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_23 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 0 6 = true := by decide +kernel
+def u516_23 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 0 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_24 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 6 6 = true := by decide +kernel
+def u516_24 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 6 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_25 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 12 6 = true := by decide +kernel
+def u516_25 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 12 6 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_26 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 18 7 = true := by decide +kernel
+def u516_26 : piece qs516 516 9 1 0x4000000010000008020800001000080000000 0 18 7 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_27 : okS qs516 516 9 (1,0x4000000010000008020800001000080000000,0) = true := completePieces (count := 25) (by decide +kernel) (joinPieces (joinPieces u516_23 u516_24) (joinPieces u516_25 u516_26))
+def u516_27 : okS qs516 516 9 (1,0x4000000010000008020800001000080000000,0) = true := completePieces (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x4000000010000008020800001000080000000) (ph := 0) (count := 25) (by decide +kernel) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x4000000010000008020800001000080000000) (ph := 0) 0 12 12 13 25 rfl rfl (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x4000000010000008020800001000080000000) (ph := 0) 0 6 6 6 12 rfl rfl u516_23 u516_24) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 1) (H := 0x4000000010000008020800001000080000000) (ph := 0) 12 6 18 7 13 rfl rfl u516_25 u516_26))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_28 : okS qs516 516 9 (2,0x0,1) = true := by decide +kernel
+def u516_28 : okS qs516 516 9 (2,0x0,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_29 : okS qs516 516 9 (2,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0) = true := by decide +kernel
+def u516_29 : okS qs516 516 9 (2,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_30 : piece qs516 516 9 2 0x80000004000001010400000400400000000 0 0 12 = true := by decide +kernel
+def u516_30 : piece qs516 516 9 2 0x80000004000001010400000400400000000 0 0 12 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_31 : piece qs516 516 9 2 0x80000004000001010400000400400000000 0 12 13 = true := by decide +kernel
+def u516_31 : piece qs516 516 9 2 0x80000004000001010400000400400000000 0 12 13 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_32 : okS qs516 516 9 (2,0x80000004000001010400000400400000000,0) = true := completePieces (count := 25) (by decide +kernel) (joinPieces u516_30 u516_31)
+def u516_32 : okS qs516 516 9 (2,0x80000004000001010400000400400000000,0) = true := completePieces (T := qs516) (Z := 516) (K := 9) (t := 2) (H := 0x80000004000001010400000400400000000) (ph := 0) (count := 25) (by decide +kernel) (mergeSegments (T := qs516) (Z := 516) (K := 9) (t := 2) (H := 0x80000004000001010400000400400000000) (ph := 0) 0 12 12 13 25 rfl rfl u516_30 u516_31)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_33 : okS qs516 516 9 (2,0x8000000800000408008000080020000000,0) = true := by decide +kernel
+def u516_33 : okS qs516 516 9 (2,0x8000000800000408008000080020000000,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_34 : okS qs516 516 9 (2,0x4000000010000008020800001000080000000,0) = true := by decide +kernel
+def u516_34 : okS qs516 516 9 (2,0x4000000010000008020800001000080000000,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_35 : okS qs516 516 9 (3,FF,1) = true := by decide +kernel
+def u516_35 : okS qs516 516 9 (3,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_36 : okS qs516 516 9 (4,FF,1) = true := by decide +kernel
+def u516_36 : okS qs516 516 9 (4,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_37 : okS qs516 516 9 (5,FF,1) = true := by decide +kernel
+def u516_37 : okS qs516 516 9 (5,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_38 : okS qs516 516 9 (6,FF,1) = true := by decide +kernel
+def u516_38 : okS qs516 516 9 (6,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_39 : okS qs516 516 9 (7,FF,1) = true := by decide +kernel
+def u516_39 : okS qs516 516 9 (7,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_40 : okS qs516 516 9 (8,FF,1) = true := by decide +kernel
+def u516_40 : okS qs516 516 9 (8,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u516_41 : okS qs516 516 9 (9,FF,1) = true := by decide +kernel
-def ps516 : List (Nat × Nat × Nat) := [(0,FF,1),(1,0x0,1),(1,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0),(1,0x80000004000001010400000400400000000,0),(1,0x8000000800000408008000080020000000,0),(1,0x4000000010000008020800001000080000000,0),(2,0x0,1),(2,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0),(2,0x80000004000001010400000400400000000,0),(2,0x8000000800000408008000080020000000,0),(2,0x4000000010000008020800001000080000000,0),(3,FF,1),(4,FF,1),(5,FF,1),(6,FF,1),(7,FF,1),(8,FF,1),(9,FF,1)]
+def u516_41 : okS qs516 516 9 (9,FF,1) = true := by decide +kernel
+def families516 : List {r : Nat × Nat × Nat // okS qs516 516 9 r = true} :=
+  [⟨(0,FF,1), u516_0⟩, ⟨(1,0x0,1), u516_1⟩, ⟨(1,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0), u516_8⟩, ⟨(1,0x80000004000001010400000400400000000,0), u516_16⟩, ⟨(1,0x8000000800000408008000080020000000,0), u516_22⟩, ⟨(1,0x4000000010000008020800001000080000000,0), u516_27⟩, ⟨(2,0x0,1), u516_28⟩, ⟨(2,0x1ffffffffbf77ffffeb7ffff6bc73f7ffeb7fb5fffffff,0), u516_29⟩, ⟨(2,0x80000004000001010400000400400000000,0), u516_32⟩, ⟨(2,0x8000000800000408008000080020000000,0), u516_33⟩, ⟨(2,0x4000000010000008020800001000080000000,0), u516_34⟩, ⟨(3,FF,1), u516_35⟩, ⟨(4,FF,1), u516_36⟩, ⟨(5,FF,1), u516_37⟩, ⟨(6,FF,1), u516_38⟩, ⟨(7,FF,1), u516_39⟩, ⟨(8,FF,1), u516_40⟩, ⟨(9,FF,1), u516_41⟩]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v516 : Imp [] 516 10 := by
-  apply imp_run ps516 hq516 (by decide +kernel)
-  change (ps516.all (okS qs516 516 9)) = true
-  exact (allCheckedCons u516_0 (allCheckedCons u516_1 (allCheckedCons u516_8 (allCheckedCons u516_16 (allCheckedCons u516_22 (allCheckedCons u516_27 (allCheckedCons u516_28 (allCheckedCons u516_29 (allCheckedCons u516_32 (allCheckedCons u516_33 (allCheckedCons u516_34 (allCheckedCons u516_35 (allCheckedCons u516_36 (allCheckedCons u516_37 (allCheckedCons u516_38 (allCheckedCons u516_39 (allCheckedCons u516_40 (allCheckedCons u516_41 (by rfl)))))))))))))))))))
+lemma v516 : Imp [] 516 10 := runCertificates qs516 516 10 9 rfl families516 hq516 (by decide +kernel)
 
 def qs520 : List (Nat × Nat) := [(521,7),(522,7),(524,7),(552,7),(648,7),(776,7),(536,6),(584,6)]
 lemma hq520 : ∀ e ∈ qs520, Imp [] e.1 e.2 := by
@@ -5099,7 +5117,7 @@ lemma hq520 : ∀ e ∈ qs520, Imp [] e.1 e.2 := by
   · exact v584
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v520 : Imp [] 520 8 := imp_okE (e := (520,8)) (E := []) (Q := qs520) (Or.inl rfl) (by decide +kernel) hq520
+def v520 : Imp [] 520 8 := projectedGateCheck 520 8 qs520 (by decide +kernel) hq520
 
 def qs528 : List (Nat × Nat) := [(529,7),(532,7),(560,7),(784,7),(530,6),(536,6),(592,6),(656,6)]
 lemma hq528 : ∀ e ∈ qs528, Imp [] e.1 e.2 := by
@@ -5116,7 +5134,7 @@ lemma hq528 : ∀ e ∈ qs528, Imp [] e.1 e.2 := by
   · exact v656
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v528 : Imp [] 528 8 := imp_okE (e := (528,8)) (E := []) (Q := qs528) (Or.inl rfl) (by decide +kernel) hq528
+def v528 : Imp [] 528 8 := projectedGateCheck 528 8 qs528 (by decide +kernel) hq528
 
 def qs544 : List (Nat × Nat) := [(548,8)]
 lemma hq544 : ∀ e ∈ qs544, Imp [] e.1 e.2 := by
@@ -5126,7 +5144,7 @@ lemma hq544 : ∀ e ∈ qs544, Imp [] e.1 e.2 := by
   · exact v548
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v544 : Imp [] 544 8 := imp_okE (e := (544,8)) (E := []) (Q := qs544) (Or.inl rfl) (by decide +kernel) hq544
+def v544 : Imp [] 544 8 := projectedGateCheck 544 8 qs544 (by decide +kernel) hq544
 
 def qs640 : List (Nat × Nat) := [(641,7),(642,7),(648,7),(644,6),(656,6)]
 lemma hq640 : ∀ e ∈ qs640, Imp [] e.1 e.2 := by
@@ -5140,7 +5158,7 @@ lemma hq640 : ∀ e ∈ qs640, Imp [] e.1 e.2 := by
   · exact v656
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v640 : Imp [] 640 8 := imp_okE (e := (640,8)) (E := []) (Q := qs640) (Or.inl rfl) (by decide +kernel) hq640
+def v640 : Imp [] 640 8 := projectedGateCheck 640 8 qs640 (by decide +kernel) hq640
 
 def qs768 : List (Nat × Nat) := [(772,8),(769,7),(770,7),(776,7),(784,7),(800,6)]
 lemma hq768 : ∀ e ∈ qs768, Imp [] e.1 e.2 := by
@@ -5155,110 +5173,89 @@ lemma hq768 : ∀ e ∈ qs768, Imp [] e.1 e.2 := by
   · exact v800
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v768 : Imp [] 768 9 := imp_okE (e := (768,9)) (E := []) (Q := qs768) (Or.inl rfl) (by decide +kernel) hq768
+def v768 : Imp [] 768 9 := projectedGateCheck 768 9 qs768 (by decide +kernel) hq768
 
-def qs1 : List (Nat × Nat) := [(513,9),(5,8),(17,8),(33,8),(129,8),(257,8),(3,7),(9,7),(65,7)]
-lemma hq1 : ∀ e ∈ qs1, Imp [] e.1 e.2 := by
-  intro e he
-  simp only [qs1, List.mem_cons, List.not_mem_nil, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact v513
-  · exact v5
-  · exact v17
-  · exact v33
-  · exact v129
-  · exact v257
-  · exact v3
-  · exact v9
-  · exact v65
+def qs1 : List (Nat × Nat) := [(513,9), (5,8), (17,8), (33,8), (129,8), (257,8), (35,7), (37,7), (49,7), (67,7), (69,7), (261,7), (517,7), (521,7), (529,7), (545,7), (641,7), (769,7), (131,6), (133,6), (259,6), (547,6), (549,6), (579,6), (649,6), (773,6)]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma hq1 : ∀ e ∈ qs1, Imp [] e.1 e.2 :=
+  (projectedCons 513 9 v513 (projectedCons 5 8 v5 (projectedCons 17 8 v17 (projectedCons 33 8 v33 (projectedCons 129 8 v129 (projectedCons 257 8 v257 (projectedCons 35 7 v35 (projectedCons 37 7 v37 (projectedCons 49 7 v49 (projectedCons 67 7 v67 (projectedCons 69 7 v69 (projectedCons 261 7 v261 (projectedCons 517 7 v517 (projectedCons 521 7 v521 (projectedCons 529 7 v529 (projectedCons 545 7 v545 (projectedCons 641 7 v641 (projectedCons 769 7 v769 (projectedCons 131 6 v131 (projectedCons 133 6 v133 (projectedCons 259 6 v259 (projectedCons 547 6 v547 (projectedCons 549 6 v549 (projectedCons 579 6 v579 (projectedCons 649 6 v649 (projectedCons 773 6 v773 projectedDone))))))))))))))))))))))))))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_0 : okS qs1 1 9 (0,FF,1) = true := by decide +kernel
+def u1_0 : okS qs1 1 9 (0,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_1 : okS qs1 1 9 (1,FF,1) = true := by decide +kernel
+def u1_1 : okS qs1 1 9 (1,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_2 : okS qs1 1 9 (2,FF,1) = true := by decide +kernel
+def u1_2 : okS qs1 1 9 (2,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_3 : okS qs1 1 9 (3,FF,1) = true := by decide +kernel
+def u1_3 : okS qs1 1 9 (3,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_4 : okS qs1 1 9 (4,FF,1) = true := by decide +kernel
+def u1_4 : okS qs1 1 9 (4,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_5 : okS qs1 1 9 (5,FF,1) = true := by decide +kernel
+def u1_5 : okS qs1 1 9 (5,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_6 : okS qs1 1 9 (6,FF,1) = true := by decide +kernel
+def u1_6 : okS qs1 1 9 (6,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_7 : okS qs1 1 9 (7,FF,1) = true := by decide +kernel
+def u1_7 : okS qs1 1 9 (7,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_8 : okS qs1 1 9 (8,FF,1) = true := by decide +kernel
+def u1_8 : okS qs1 1 9 (8,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u1_9 : okS qs1 1 9 (9,FF,1) = true := by decide +kernel
-def ps1 : List (Nat × Nat × Nat) := [(0,FF,1),(1,FF,1),(2,FF,1),(3,FF,1),(4,FF,1),(5,FF,1),(6,FF,1),(7,FF,1),(8,FF,1),(9,FF,1)]
+def u1_9 : okS qs1 1 9 (9,FF,1) = true := by decide +kernel
+def families1 : List {r : Nat × Nat × Nat // okS qs1 1 9 r = true} :=
+  [⟨(0,FF,1), u1_0⟩, ⟨(1,FF,1), u1_1⟩, ⟨(2,FF,1), u1_2⟩, ⟨(3,FF,1), u1_3⟩, ⟨(4,FF,1), u1_4⟩, ⟨(5,FF,1), u1_5⟩, ⟨(6,FF,1), u1_6⟩, ⟨(7,FF,1), u1_7⟩, ⟨(8,FF,1), u1_8⟩, ⟨(9,FF,1), u1_9⟩]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v1 : Imp [] 1 10 := by
-  apply imp_run ps1 hq1 (by decide +kernel)
-  change (ps1.all (okS qs1 1 9)) = true
-  exact (allCheckedCons u1_0 (allCheckedCons u1_1 (allCheckedCons u1_2 (allCheckedCons u1_3 (allCheckedCons u1_4 (allCheckedCons u1_5 (allCheckedCons u1_6 (allCheckedCons u1_7 (allCheckedCons u1_8 (allCheckedCons u1_9 (by rfl)))))))))))
+lemma v1 : Imp [] 1 10 := runCertificates qs1 1 10 9 rfl families1 hq1 (by decide +kernel)
 
-def qs2 : List (Nat × Nat) := [(514,9),(6,8),(10,8),(34,8),(130,8),(258,8),(3,7),(66,7)]
-lemma hq2 : ∀ e ∈ qs2, Imp [] e.1 e.2 := by
-  intro e he
-  simp only [qs2, List.mem_cons, List.not_mem_nil, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact v514
-  · exact v6
-  · exact v10
-  · exact v34
-  · exact v130
-  · exact v258
-  · exact v3
-  · exact v66
+def qs2 : List (Nat × Nat) := [(514,9), (6,8), (10,8), (34,8), (130,8), (258,8), (35,7), (38,7), (42,7), (67,7), (518,7), (522,7), (546,7), (578,7), (642,7), (770,7), (131,6), (134,6), (259,6), (266,6), (530,6), (547,6), (550,6), (579,6), (650,6), (774,6)]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma hq2 : ∀ e ∈ qs2, Imp [] e.1 e.2 :=
+  (projectedCons 514 9 v514 (projectedCons 6 8 v6 (projectedCons 10 8 v10 (projectedCons 34 8 v34 (projectedCons 130 8 v130 (projectedCons 258 8 v258 (projectedCons 35 7 v35 (projectedCons 38 7 v38 (projectedCons 42 7 v42 (projectedCons 67 7 v67 (projectedCons 518 7 v518 (projectedCons 522 7 v522 (projectedCons 546 7 v546 (projectedCons 578 7 v578 (projectedCons 642 7 v642 (projectedCons 770 7 v770 (projectedCons 131 6 v131 (projectedCons 134 6 v134 (projectedCons 259 6 v259 (projectedCons 266 6 v266 (projectedCons 530 6 v530 (projectedCons 547 6 v547 (projectedCons 550 6 v550 (projectedCons 579 6 v579 (projectedCons 650 6 v650 (projectedCons 774 6 v774 projectedDone))))))))))))))))))))))))))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_0 : okS qs2 2 9 (0,FF,1) = true := by decide +kernel
+def u2_0 : okS qs2 2 9 (0,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_1 : okS qs2 2 9 (1,FF,1) = true := by decide +kernel
+def u2_1 : okS qs2 2 9 (1,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_2 : okS qs2 2 9 (2,FF,1) = true := by decide +kernel
+def u2_2 : okS qs2 2 9 (2,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_3 : okS qs2 2 9 (3,FF,1) = true := by decide +kernel
+def u2_3 : okS qs2 2 9 (3,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_4 : okS qs2 2 9 (4,FF,1) = true := by decide +kernel
+def u2_4 : okS qs2 2 9 (4,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_5 : okS qs2 2 9 (5,FF,1) = true := by decide +kernel
+def u2_5 : okS qs2 2 9 (5,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_6 : okS qs2 2 9 (6,FF,1) = true := by decide +kernel
+def u2_6 : okS qs2 2 9 (6,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_7 : okS qs2 2 9 (7,FF,1) = true := by decide +kernel
+def u2_7 : okS qs2 2 9 (7,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_8 : okS qs2 2 9 (8,FF,1) = true := by decide +kernel
+def u2_8 : okS qs2 2 9 (8,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u2_9 : okS qs2 2 9 (9,FF,1) = true := by decide +kernel
-def ps2 : List (Nat × Nat × Nat) := [(0,FF,1),(1,FF,1),(2,FF,1),(3,FF,1),(4,FF,1),(5,FF,1),(6,FF,1),(7,FF,1),(8,FF,1),(9,FF,1)]
+def u2_9 : okS qs2 2 9 (9,FF,1) = true := by decide +kernel
+def families2 : List {r : Nat × Nat × Nat // okS qs2 2 9 r = true} :=
+  [⟨(0,FF,1), u2_0⟩, ⟨(1,FF,1), u2_1⟩, ⟨(2,FF,1), u2_2⟩, ⟨(3,FF,1), u2_3⟩, ⟨(4,FF,1), u2_4⟩, ⟨(5,FF,1), u2_5⟩, ⟨(6,FF,1), u2_6⟩, ⟨(7,FF,1), u2_7⟩, ⟨(8,FF,1), u2_8⟩, ⟨(9,FF,1), u2_9⟩]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v2 : Imp [] 2 10 := by
-  apply imp_run ps2 hq2 (by decide +kernel)
-  change (ps2.all (okS qs2 2 9)) = true
-  exact (allCheckedCons u2_0 (allCheckedCons u2_1 (allCheckedCons u2_2 (allCheckedCons u2_3 (allCheckedCons u2_4 (allCheckedCons u2_5 (allCheckedCons u2_6 (allCheckedCons u2_7 (allCheckedCons u2_8 (allCheckedCons u2_9 (by rfl)))))))))))
+lemma v2 : Imp [] 2 10 := runCertificates qs2 2 10 9 rfl families2 hq2 (by decide +kernel)
 
 def qs4 : List (Nat × Nat) := [(516,10)]
 lemma hq4 : ∀ e ∈ qs4, Imp [] e.1 e.2 := by
@@ -5268,7 +5265,7 @@ lemma hq4 : ∀ e ∈ qs4, Imp [] e.1 e.2 := by
   · exact v516
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v4 : Imp [] 4 10 := imp_okE (e := (4,10)) (E := []) (Q := qs4) (Or.inl rfl) (by decide +kernel) hq4
+def v4 : Imp [] 4 10 := projectedGateCheck 4 10 qs4 (by decide +kernel) hq4
 
 def qs8 : List (Nat × Nat) := [(10,8),(264,8),(520,8),(9,7),(12,7),(40,7),(136,7),(24,6),(72,6)]
 lemma hq8 : ∀ e ∈ qs8, Imp [] e.1 e.2 := by
@@ -5286,7 +5283,7 @@ lemma hq8 : ∀ e ∈ qs8, Imp [] e.1 e.2 := by
   · exact v72
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v8 : Imp [] 8 9 := imp_okE (e := (8,9)) (E := []) (Q := qs8) (Or.inl rfl) (by decide +kernel) hq8
+def v8 : Imp [] 8 9 := projectedGateCheck 8 9 qs8 (by decide +kernel) hq8
 
 def qs16 : List (Nat × Nat) := [(17,8),(20,8),(272,8),(528,8),(48,7),(144,7),(18,6),(24,6),(80,6)]
 lemma hq16 : ∀ e ∈ qs16, Imp [] e.1 e.2 := by
@@ -5304,7 +5301,7 @@ lemma hq16 : ∀ e ∈ qs16, Imp [] e.1 e.2 := by
   · exact v80
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v16 : Imp [] 16 9 := imp_okE (e := (16,9)) (E := []) (Q := qs16) (Or.inl rfl) (by decide +kernel) hq16
+def v16 : Imp [] 16 9 := projectedGateCheck 16 9 qs16 (by decide +kernel) hq16
 
 def qs32 : List (Nat × Nat) := [(33,8),(34,8),(36,8),(544,8),(40,7),(48,7),(96,6),(160,6),(288,6)]
 lemma hq32 : ∀ e ∈ qs32, Imp [] e.1 e.2 := by
@@ -5322,7 +5319,7 @@ lemma hq32 : ∀ e ∈ qs32, Imp [] e.1 e.2 := by
   · exact v288
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v32 : Imp [] 32 9 := imp_okE (e := (32,9)) (E := []) (Q := qs32) (Or.inl rfl) (by decide +kernel) hq32
+def v32 : Imp [] 32 9 := projectedGateCheck 32 9 qs32 (by decide +kernel) hq32
 
 def qs128 : List (Nat × Nat) := [(129,8),(130,8),(132,8),(640,8),(136,7),(144,7),(160,6),(192,6),(384,6)]
 lemma hq128 : ∀ e ∈ qs128, Imp [] e.1 e.2 := by
@@ -5340,7 +5337,7 @@ lemma hq128 : ∀ e ∈ qs128, Imp [] e.1 e.2 := by
   · exact v384
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v128 : Imp [] 128 9 := imp_okE (e := (128,9)) (E := []) (Q := qs128) (Or.inl rfl) (by decide +kernel) hq128
+def v128 : Imp [] 128 9 := projectedGateCheck 128 9 qs128 (by decide +kernel) hq128
 
 def qs256 : List (Nat × Nat) := [(768,9),(257,8),(258,8),(260,8),(264,8),(272,8)]
 lemma hq256 : ∀ e ∈ qs256, Imp [] e.1 e.2 := by
@@ -5355,408 +5352,385 @@ lemma hq256 : ∀ e ∈ qs256, Imp [] e.1 e.2 := by
   · exact v272
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_0 : okS qs256 256 9 (0,FF,1) = true := by decide +kernel
+def u256_0 : okS qs256 256 9 (0,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_1 : okS qs256 256 9 (1,FF,1) = true := by decide +kernel
+def u256_1 : okS qs256 256 9 (1,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_2 : okS qs256 256 9 (2,FF,1) = true := by decide +kernel
+def u256_2 : okS qs256 256 9 (2,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_3 : okS qs256 256 9 (3,FF,1) = true := by decide +kernel
+def u256_3 : okS qs256 256 9 (3,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_4 : okS qs256 256 9 (4,FF,1) = true := by decide +kernel
+def u256_4 : okS qs256 256 9 (4,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_5 : okS qs256 256 9 (5,FF,1) = true := by decide +kernel
+def u256_5 : okS qs256 256 9 (5,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_6 : okS qs256 256 9 (6,FF,1) = true := by decide +kernel
+def u256_6 : okS qs256 256 9 (6,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_7 : okS qs256 256 9 (7,FF,1) = true := by decide +kernel
+def u256_7 : okS qs256 256 9 (7,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_8 : okS qs256 256 9 (8,FF,1) = true := by decide +kernel
+def u256_8 : okS qs256 256 9 (8,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u256_9 : okS qs256 256 9 (9,FF,1) = true := by decide +kernel
-def ps256 : List (Nat × Nat × Nat) := [(0,FF,1),(1,FF,1),(2,FF,1),(3,FF,1),(4,FF,1),(5,FF,1),(6,FF,1),(7,FF,1),(8,FF,1),(9,FF,1)]
+def u256_9 : okS qs256 256 9 (9,FF,1) = true := by decide +kernel
+def families256 : List {r : Nat × Nat × Nat // okS qs256 256 9 r = true} :=
+  [⟨(0,FF,1), u256_0⟩, ⟨(1,FF,1), u256_1⟩, ⟨(2,FF,1), u256_2⟩, ⟨(3,FF,1), u256_3⟩, ⟨(4,FF,1), u256_4⟩, ⟨(5,FF,1), u256_5⟩, ⟨(6,FF,1), u256_6⟩, ⟨(7,FF,1), u256_7⟩, ⟨(8,FF,1), u256_8⟩, ⟨(9,FF,1), u256_9⟩]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v256 : Imp [] 256 10 := by
-  apply imp_run ps256 hq256 (by decide +kernel)
-  change (ps256.all (okS qs256 256 9)) = true
-  exact (allCheckedCons u256_0 (allCheckedCons u256_1 (allCheckedCons u256_2 (allCheckedCons u256_3 (allCheckedCons u256_4 (allCheckedCons u256_5 (allCheckedCons u256_6 (allCheckedCons u256_7 (allCheckedCons u256_8 (allCheckedCons u256_9 (by rfl)))))))))))
+lemma v256 : Imp [] 256 10 := runCertificates qs256 256 10 9 rfl families256 hq256 (by decide +kernel)
 
-def qs512 : List (Nat × Nat) := [(516,10),(513,9),(514,9),(768,9),(520,8),(528,8),(544,8),(640,8)]
-lemma hq512 : ∀ e ∈ qs512, Imp [] e.1 e.2 := by
-  intro e he
-  simp only [qs512, List.mem_cons, List.not_mem_nil, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact v516
-  · exact v513
-  · exact v514
-  · exact v768
-  · exact v520
-  · exact v528
-  · exact v544
-  · exact v640
+def qs512 : List (Nat × Nat) := [(516,10), (513,9), (514,9), (768,9), (520,8), (528,8), (548,8), (640,8), (772,8), (517,7), (518,7), (521,7), (522,7), (524,7), (529,7), (532,7), (545,7), (546,7), (552,7), (560,7), (578,7), (580,7), (641,7), (642,7), (648,7), (769,7), (770,7), (776,7), (784,7), (530,6), (536,6), (547,6), (549,6), (550,6), (556,6), (564,6), (579,6), (584,6), (592,6), (644,6), (649,6), (650,6), (656,6), (773,6), (774,6), (780,6), (788,6), (800,6)]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma hq512 : ∀ e ∈ qs512, Imp [] e.1 e.2 :=
+  (projectedCons 516 10 v516 (projectedCons 513 9 v513 (projectedCons 514 9 v514 (projectedCons 768 9 v768 (projectedCons 520 8 v520 (projectedCons 528 8 v528 (projectedCons 548 8 v548 (projectedCons 640 8 v640 (projectedCons 772 8 v772 (projectedCons 517 7 v517 (projectedCons 518 7 v518 (projectedCons 521 7 v521 (projectedCons 522 7 v522 (projectedCons 524 7 v524 (projectedCons 529 7 v529 (projectedCons 532 7 v532 (projectedCons 545 7 v545 (projectedCons 546 7 v546 (projectedCons 552 7 v552 (projectedCons 560 7 v560 (projectedCons 578 7 v578 (projectedCons 580 7 v580 (projectedCons 641 7 v641 (projectedCons 642 7 v642 (projectedCons 648 7 v648 (projectedCons 769 7 v769 (projectedCons 770 7 v770 (projectedCons 776 7 v776 (projectedCons 784 7 v784 (projectedCons 530 6 v530 (projectedCons 536 6 v536 (projectedCons 547 6 v547 (projectedCons 549 6 v549 (projectedCons 550 6 v550 (projectedCons 556 6 v556 (projectedCons 564 6 v564 (projectedCons 579 6 v579 (projectedCons 584 6 v584 (projectedCons 592 6 v592 (projectedCons 644 6 v644 (projectedCons 649 6 v649 (projectedCons 650 6 v650 (projectedCons 656 6 v656 (projectedCons 773 6 v773 (projectedCons 774 6 v774 (projectedCons 780 6 v780 (projectedCons 788 6 v788 (projectedCons 800 6 v800 projectedDone))))))))))))))))))))))))))))))))))))))))))))))))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_0 : okS qs512 512 10 (0,FF,1) = true := by decide +kernel
+def u512_0 : okS qs512 512 10 (0,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_1 : okS qs512 512 10 (1,0x0,1) = true := by decide +kernel
+def u512_1 : okS qs512 512 10 (1,0x0,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_2 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 0 7 = true := by decide +kernel
+def u512_2 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 0 7 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_3 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 7 4 = true := by decide +kernel
+def u512_3 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 7 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_4 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 11 2 = true := by decide +kernel
+def u512_4 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 11 2 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_5 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 13 1 = true := by decide +kernel
+def u512_5 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 13 1 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_6 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 14 1 = true := by decide +kernel
+def u512_6 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 14 1 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_7 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 15 15 = true := by decide +kernel
+def u512_7 : piece qs512 512 10 1 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf 0 15 15 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_8 : okS qs512 512 10 (1,0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf,0) = true := completePieces (count := 30) (by decide +kernel) (joinPieces (joinPieces u512_2 (joinPieces u512_3 (joinPieces u512_4 (joinPieces u512_5 u512_6)))) u512_7)
+def u512_8 : okS qs512 512 10 (1,0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf,0) = true := completePieces (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf) (ph := 0) (count := 30) (by decide +kernel) (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf) (ph := 0) 0 15 15 15 30 rfl rfl (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf) (ph := 0) 0 7 7 8 15 rfl rfl u512_2 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf) (ph := 0) 7 4 11 4 8 rfl rfl u512_3 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf) (ph := 0) 11 2 13 2 4 rfl rfl u512_4 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf) (ph := 0) 13 1 14 1 2 rfl rfl u512_5 u512_6)))) u512_7)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_9 : okS qs512 512 10 (1,0x400001000100400010000020000010000802000,0) = true := by decide +kernel
+def u512_9 : okS qs512 512 10 (1,0x400001000100400010000020000010000802000,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_10 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 0 7 = true := by decide +kernel
+def u512_10 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 0 7 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_11 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 7 4 = true := by decide +kernel
+def u512_11 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 7 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_12 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 11 1 = true := by decide +kernel
+def u512_12 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 11 1 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_13 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 12 1 = true := by decide +kernel
+def u512_13 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 12 1 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_14 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 13 2 = true := by decide +kernel
+def u512_14 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 13 2 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_15 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 15 15 = true := by decide +kernel
+def u512_15 : piece qs512 512 10 1 0x80080000000000000000000000200040 0 15 15 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_16 : okS qs512 512 10 (1,0x80080000000000000000000000200040,0) = true := completePieces (count := 30) (by decide +kernel) (joinPieces (joinPieces u512_10 (joinPieces u512_11 (joinPieces (joinPieces u512_12 u512_13) u512_14))) u512_15)
+def u512_16 : okS qs512 512 10 (1,0x80080000000000000000000000200040,0) = true := completePieces (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x80080000000000000000000000200040) (ph := 0) (count := 30) (by decide +kernel) (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x80080000000000000000000000200040) (ph := 0) 0 15 15 15 30 rfl rfl (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x80080000000000000000000000200040) (ph := 0) 0 7 7 8 15 rfl rfl u512_10 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x80080000000000000000000000200040) (ph := 0) 7 4 11 4 8 rfl rfl u512_11 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x80080000000000000000000000200040) (ph := 0) 11 2 13 2 4 rfl rfl (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x80080000000000000000000000200040) (ph := 0) 11 1 12 1 2 rfl rfl u512_12 u512_13) u512_14))) u512_15)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_17 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 0 7 = true := by decide +kernel
+def u512_17 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 0 7 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_18 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 7 4 = true := by decide +kernel
+def u512_18 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 7 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_19 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 11 4 = true := by decide +kernel
+def u512_19 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 11 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_20 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 15 15 = true := by decide +kernel
+def u512_20 : piece qs512 512 10 1 0x10000000000010000200000400000200000000 0 15 15 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_21 : okS qs512 512 10 (1,0x10000000000010000200000400000200000000,0) = true := completePieces (count := 30) (by decide +kernel) (joinPieces (joinPieces u512_17 (joinPieces u512_18 u512_19)) u512_20)
+def u512_21 : okS qs512 512 10 (1,0x10000000000010000200000400000200000000,0) = true := completePieces (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x10000000000010000200000400000200000000) (ph := 0) (count := 30) (by decide +kernel) (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x10000000000010000200000400000200000000) (ph := 0) 0 15 15 15 30 rfl rfl (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x10000000000010000200000400000200000000) (ph := 0) 0 7 7 8 15 rfl rfl u512_17 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x10000000000010000200000400000200000000) (ph := 0) 7 4 11 4 8 rfl rfl u512_18 u512_19)) u512_20)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_22 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 0 7 = true := by decide +kernel
+def u512_22 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 0 7 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_23 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 7 4 = true := by decide +kernel
+def u512_23 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 7 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_24 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 11 2 = true := by decide +kernel
+def u512_24 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 11 2 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_25 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 13 1 = true := by decide +kernel
+def u512_25 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 13 1 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_26 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 14 1 = true := by decide +kernel
+def u512_26 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 14 1 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_27 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 15 15 = true := by decide +kernel
+def u512_27 : piece qs512 512 10 1 0x40000000400000800800020001000000020040000200 0 15 15 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_28 : okS qs512 512 10 (1,0x40000000400000800800020001000000020040000200,0) = true := completePieces (count := 30) (by decide +kernel) (joinPieces (joinPieces u512_22 (joinPieces u512_23 (joinPieces u512_24 (joinPieces u512_25 u512_26)))) u512_27)
+def u512_28 : okS qs512 512 10 (1,0x40000000400000800800020001000000020040000200,0) = true := completePieces (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x40000000400000800800020001000000020040000200) (ph := 0) (count := 30) (by decide +kernel) (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x40000000400000800800020001000000020040000200) (ph := 0) 0 15 15 15 30 rfl rfl (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x40000000400000800800020001000000020040000200) (ph := 0) 0 7 7 8 15 rfl rfl u512_22 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x40000000400000800800020001000000020040000200) (ph := 0) 7 4 11 4 8 rfl rfl u512_23 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x40000000400000800800020001000000020040000200) (ph := 0) 11 2 13 2 4 rfl rfl u512_24 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 1) (H := 0x40000000400000800800020001000000020040000200) (ph := 0) 13 1 14 1 2 rfl rfl u512_25 u512_26)))) u512_27)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_29 : okS qs512 512 10 (2,0x0,1) = true := by decide +kernel
+def u512_29 : okS qs512 512 10 (2,0x0,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_30 : okS qs512 512 10 (2,0x1fbfffffefbfff7f77f7effdfdfefffbfffdfdbfdffdbf,0) = true := by decide +kernel
+def u512_30 : okS qs512 512 10 (2,0x1fbfffffefbfff7f77f7effdfdfefffbfffdfdbfdffdbf,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_31 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 0 7 = true := by decide +kernel
+def u512_31 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 0 7 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_32 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 7 4 = true := by decide +kernel
+def u512_32 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 7 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_33 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 11 4 = true := by decide +kernel
+def u512_33 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 11 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_34 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 15 15 = true := by decide +kernel
+def u512_34 : piece qs512 512 10 2 0x10000080080010000200000400000200200040 0 15 15 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_35 : okS qs512 512 10 (2,0x10000080080010000200000400000200200040,0) = true := completePieces (count := 30) (by decide +kernel) (joinPieces (joinPieces u512_31 (joinPieces u512_32 u512_33)) u512_34)
+def u512_35 : okS qs512 512 10 (2,0x10000080080010000200000400000200200040,0) = true := completePieces (T := qs512) (Z := 512) (K := 10) (t := 2) (H := 0x10000080080010000200000400000200200040) (ph := 0) (count := 30) (by decide +kernel) (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 2) (H := 0x10000080080010000200000400000200200040) (ph := 0) 0 15 15 15 30 rfl rfl (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 2) (H := 0x10000080080010000200000400000200200040) (ph := 0) 0 7 7 8 15 rfl rfl u512_31 (mergeSegments (T := qs512) (Z := 512) (K := 10) (t := 2) (H := 0x10000080080010000200000400000200200040) (ph := 0) 7 4 11 4 8 rfl rfl u512_32 u512_33)) u512_34)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_36 : okS qs512 512 10 (2,0x40000000400000800800020001000000020040000200,0) = true := by decide +kernel
+def u512_36 : okS qs512 512 10 (2,0x40000000400000800800020001000000020040000200,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_37 : okS qs512 512 10 (3,FF,1) = true := by decide +kernel
+def u512_37 : okS qs512 512 10 (3,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_38 : okS qs512 512 10 (4,FF,1) = true := by decide +kernel
+def u512_38 : okS qs512 512 10 (4,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_39 : okS qs512 512 10 (5,FF,1) = true := by decide +kernel
+def u512_39 : okS qs512 512 10 (5,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_40 : okS qs512 512 10 (6,FF,1) = true := by decide +kernel
+def u512_40 : okS qs512 512 10 (6,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_41 : okS qs512 512 10 (7,FF,1) = true := by decide +kernel
+def u512_41 : okS qs512 512 10 (7,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_42 : okS qs512 512 10 (8,FF,1) = true := by decide +kernel
+def u512_42 : okS qs512 512 10 (8,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_43 : okS qs512 512 10 (9,FF,1) = true := by decide +kernel
+def u512_43 : okS qs512 512 10 (9,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u512_44 : okS qs512 512 10 (10,FF,1) = true := by decide +kernel
-def ps512 : List (Nat × Nat × Nat) := [(0,FF,1),(1,0x0,1),(1,0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf,0),(1,0x400001000100400010000020000010000802000,0),(1,0x80080000000000000000000000200040,0),(1,0x10000000000010000200000400000200000000,0),(1,0x40000000400000800800020001000000020040000200,0),(2,0x0,1),(2,0x1fbfffffefbfff7f77f7effdfdfefffbfffdfdbfdffdbf,0),(2,0x10000080080010000200000400000200200040,0),(2,0x40000000400000800800020001000000020040000200,0),(3,FF,1),(4,FF,1),(5,FF,1),(6,FF,1),(7,FF,1),(8,FF,1),(9,FF,1),(10,FF,1)]
+def u512_44 : okS qs512 512 10 (10,FF,1) = true := by decide +kernel
+def families512 : List {r : Nat × Nat × Nat // okS qs512 512 10 r = true} :=
+  [⟨(0,FF,1), u512_0⟩, ⟨(1,0x0,1), u512_1⟩, ⟨(1,0x1fbffffbefbfef7f67f3effcfdfefdfbfffcfdbf5fddbf,0), u512_8⟩, ⟨(1,0x400001000100400010000020000010000802000,0), u512_9⟩, ⟨(1,0x80080000000000000000000000200040,0), u512_16⟩, ⟨(1,0x10000000000010000200000400000200000000,0), u512_21⟩, ⟨(1,0x40000000400000800800020001000000020040000200,0), u512_28⟩, ⟨(2,0x0,1), u512_29⟩, ⟨(2,0x1fbfffffefbfff7f77f7effdfdfefffbfffdfdbfdffdbf,0), u512_30⟩, ⟨(2,0x10000080080010000200000400000200200040,0), u512_35⟩, ⟨(2,0x40000000400000800800020001000000020040000200,0), u512_36⟩, ⟨(3,FF,1), u512_37⟩, ⟨(4,FF,1), u512_38⟩, ⟨(5,FF,1), u512_39⟩, ⟨(6,FF,1), u512_40⟩, ⟨(7,FF,1), u512_41⟩, ⟨(8,FF,1), u512_42⟩, ⟨(9,FF,1), u512_43⟩, ⟨(10,FF,1), u512_44⟩]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v512 : Imp [] 512 11 := by
-  apply imp_run ps512 hq512 (by decide +kernel)
-  change (ps512.all (okS qs512 512 10)) = true
-  exact (allCheckedCons u512_0 (allCheckedCons u512_1 (allCheckedCons u512_8 (allCheckedCons u512_9 (allCheckedCons u512_16 (allCheckedCons u512_21 (allCheckedCons u512_28 (allCheckedCons u512_29 (allCheckedCons u512_30 (allCheckedCons u512_35 (allCheckedCons u512_36 (allCheckedCons u512_37 (allCheckedCons u512_38 (allCheckedCons u512_39 (allCheckedCons u512_40 (allCheckedCons u512_41 (allCheckedCons u512_42 (allCheckedCons u512_43 (allCheckedCons u512_44 (by rfl))))))))))))))))))))
+lemma v512 : Imp [] 512 11 := runCertificates qs512 512 11 10 rfl families512 hq512 (by decide +kernel)
 
-def qs0 : List (Nat × Nat) := [(512,11),(1,10),(2,10),(4,10),(256,10),(8,9),(16,9),(32,9),(128,9)]
-lemma hq0 : ∀ e ∈ qs0, Imp [] e.1 e.2 := by
-  intro e he
-  simp only [qs0, List.mem_cons, List.not_mem_nil, or_false] at he
-  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact v512
-  · exact v1
-  · exact v2
-  · exact v4
-  · exact v256
-  · exact v8
-  · exact v16
-  · exact v32
-  · exact v128
+def qs0 : List (Nat × Nat) := [(512,11), (1,10), (2,10), (256,10), (516,10), (8,9), (16,9), (32,9), (128,9), (513,9), (514,9), (768,9), (5,8), (6,8), (10,8), (17,8), (20,8), (33,8), (34,8), (129,8), (130,8), (132,8), (257,8), (258,8), (264,8), (272,8), (520,8), (528,8), (548,8), (640,8), (772,8), (35,7), (37,7), (38,7), (42,7), (49,7), (67,7), (69,7), (144,7), (261,7), (276,7), (517,7), (518,7), (521,7), (522,7), (524,7), (529,7), (532,7), (545,7), (546,7), (552,7), (560,7), (578,7), (580,7), (641,7), (642,7), (648,7), (769,7), (770,7), (776,7), (784,7), (96,6), (131,6), (133,6), (134,6), (148,6), (160,6), (192,6), (259,6), (266,6), (280,6), (384,6), (530,6), (536,6), (547,6), (549,6), (550,6), (556,6), (564,6), (579,6), (584,6), (592,6), (644,6), (649,6), (650,6), (656,6), (773,6), (774,6), (780,6), (788,6), (800,6)]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma hq0 : ∀ e ∈ qs0, Imp [] e.1 e.2 :=
+  (projectedCons 512 11 v512 (projectedCons 1 10 v1 (projectedCons 2 10 v2 (projectedCons 256 10 v256 (projectedCons 516 10 v516 (projectedCons 8 9 v8 (projectedCons 16 9 v16 (projectedCons 32 9 v32 (projectedCons 128 9 v128 (projectedCons 513 9 v513 (projectedCons 514 9 v514 (projectedCons 768 9 v768 (projectedCons 5 8 v5 (projectedCons 6 8 v6 (projectedCons 10 8 v10 (projectedCons 17 8 v17 (projectedCons 20 8 v20 (projectedCons 33 8 v33 (projectedCons 34 8 v34 (projectedCons 129 8 v129 (projectedCons 130 8 v130 (projectedCons 132 8 v132 (projectedCons 257 8 v257 (projectedCons 258 8 v258 (projectedCons 264 8 v264 (projectedCons 272 8 v272 (projectedCons 520 8 v520 (projectedCons 528 8 v528 (projectedCons 548 8 v548 (projectedCons 640 8 v640 (projectedCons 772 8 v772 (projectedCons 35 7 v35 (projectedCons 37 7 v37 (projectedCons 38 7 v38 (projectedCons 42 7 v42 (projectedCons 49 7 v49 (projectedCons 67 7 v67 (projectedCons 69 7 v69 (projectedCons 144 7 v144 (projectedCons 261 7 v261 (projectedCons 276 7 v276 (projectedCons 517 7 v517 (projectedCons 518 7 v518 (projectedCons 521 7 v521 (projectedCons 522 7 v522 (projectedCons 524 7 v524 (projectedCons 529 7 v529 (projectedCons 532 7 v532 (projectedCons 545 7 v545 (projectedCons 546 7 v546 (projectedCons 552 7 v552 (projectedCons 560 7 v560 (projectedCons 578 7 v578 (projectedCons 580 7 v580 (projectedCons 641 7 v641 (projectedCons 642 7 v642 (projectedCons 648 7 v648 (projectedCons 769 7 v769 (projectedCons 770 7 v770 (projectedCons 776 7 v776 (projectedCons 784 7 v784 (projectedCons 96 6 v96 (projectedCons 131 6 v131 (projectedCons 133 6 v133 (projectedCons 134 6 v134 (projectedCons 148 6 v148 (projectedCons 160 6 v160 (projectedCons 192 6 v192 (projectedCons 259 6 v259 (projectedCons 266 6 v266 (projectedCons 280 6 v280 (projectedCons 384 6 v384 (projectedCons 530 6 v530 (projectedCons 536 6 v536 (projectedCons 547 6 v547 (projectedCons 549 6 v549 (projectedCons 550 6 v550 (projectedCons 556 6 v556 (projectedCons 564 6 v564 (projectedCons 579 6 v579 (projectedCons 584 6 v584 (projectedCons 592 6 v592 (projectedCons 644 6 v644 (projectedCons 649 6 v649 (projectedCons 650 6 v650 (projectedCons 656 6 v656 (projectedCons 773 6 v773 (projectedCons 774 6 v774 (projectedCons 780 6 v780 (projectedCons 788 6 v788 (projectedCons 800 6 v800 projectedDone)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_0 : okS qs0 0 11 (0,FF,1) = true := by decide +kernel
+def u0_0 : okS qs0 0 11 (0,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_1 : okS qs0 0 11 (1,0x0,1) = true := by decide +kernel
+def u0_1 : okS qs0 0 11 (1,0x0,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_2 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 0 18 = true := by decide +kernel
+def u0_2 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_3 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 18 4 = true := by decide +kernel
+def u0_3 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 18 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_4 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 22 5 = true := by decide +kernel
+def u0_4 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 22 5 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_5 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 27 9 = true := by decide +kernel
+def u0_5 : piece qs0 0 11 1 0x1000000004000100000000000000001000800 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_6 : okS qs0 0 11 (1,0x1000000004000100000000000000001000800,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_2 (joinPieces (joinPieces u0_3 u0_4) u0_5))
+def u0_6 : okS qs0 0 11 (1,0x1000000004000100000000000000001000800,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x1000000004000100000000000000001000800) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x1000000004000100000000000000001000800) (ph := 0) 0 18 18 18 36 rfl rfl u0_2 (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x1000000004000100000000000000001000800) (ph := 0) 18 9 27 9 18 rfl rfl (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x1000000004000100000000000000001000800) (ph := 0) 18 4 22 5 9 rfl rfl u0_3 u0_4) u0_5))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_7 : piece qs0 0 11 1 0x410004000000001000000000000200400000000000000 0 0 18 = true := by decide +kernel
+def u0_7 : piece qs0 0 11 1 0x410004000000001000000000000200400000000000000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_8 : piece qs0 0 11 1 0x410004000000001000000000000200400000000000000 0 18 18 = true := by decide +kernel
+def u0_8 : piece qs0 0 11 1 0x410004000000001000000000000200400000000000000 0 18 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_9 : okS qs0 0 11 (1,0x410004000000001000000000000200400000000000000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_7 u0_8)
+def u0_9 : okS qs0 0 11 (1,0x410004000000001000000000000200400000000000000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x410004000000001000000000000200400000000000000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x410004000000001000000000000200400000000000000) (ph := 0) 0 18 18 18 36 rfl rfl u0_7 u0_8)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_10 : piece qs0 0 11 1 0x20000000000000000001000000000000000 0 0 18 = true := by decide +kernel
+def u0_10 : piece qs0 0 11 1 0x20000000000000000001000000000000000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_11 : piece qs0 0 11 1 0x20000000000000000001000000000000000 0 18 9 = true := by decide +kernel
+def u0_11 : piece qs0 0 11 1 0x20000000000000000001000000000000000 0 18 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_12 : piece qs0 0 11 1 0x20000000000000000001000000000000000 0 27 9 = true := by decide +kernel
+def u0_12 : piece qs0 0 11 1 0x20000000000000000001000000000000000 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_13 : okS qs0 0 11 (1,0x20000000000000000001000000000000000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_10 (joinPieces u0_11 u0_12))
+def u0_13 : okS qs0 0 11 (1,0x20000000000000000001000000000000000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x20000000000000000001000000000000000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x20000000000000000001000000000000000) (ph := 0) 0 18 18 18 36 rfl rfl u0_10 (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x20000000000000000001000000000000000) (ph := 0) 18 9 27 9 18 rfl rfl u0_11 u0_12))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_14 : piece qs0 0 11 1 0x4000000000000002000000000000000040000 0 0 18 = true := by decide +kernel
+def u0_14 : piece qs0 0 11 1 0x4000000000000002000000000000000040000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_15 : piece qs0 0 11 1 0x4000000000000002000000000000000040000 0 18 9 = true := by decide +kernel
+def u0_15 : piece qs0 0 11 1 0x4000000000000002000000000000000040000 0 18 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_16 : piece qs0 0 11 1 0x4000000000000002000000000000000040000 0 27 9 = true := by decide +kernel
+def u0_16 : piece qs0 0 11 1 0x4000000000000002000000000000000040000 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_17 : okS qs0 0 11 (1,0x4000000000000002000000000000000040000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_14 (joinPieces u0_15 u0_16))
+def u0_17 : okS qs0 0 11 (1,0x4000000000000002000000000000000040000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x4000000000000002000000000000000040000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x4000000000000002000000000000000040000) (ph := 0) 0 18 18 18 36 rfl rfl u0_14 (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x4000000000000002000000000000000040000) (ph := 0) 18 9 27 9 18 rfl rfl u0_15 u0_16))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_18 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 0 9 = true := by decide +kernel
+def u0_18 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 0 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_19 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 9 9 = true := by decide +kernel
+def u0_19 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 9 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_20 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 18 4 = true := by decide +kernel
+def u0_20 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 18 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_21 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 22 5 = true := by decide +kernel
+def u0_21 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 22 5 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_22 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 27 9 = true := by decide +kernel
+def u0_22 : piece qs0 0 11 1 0x100200000002000040000000000000000004000000000 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_23 : okS qs0 0 11 (1,0x100200000002000040000000000000000004000000000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces (joinPieces u0_18 u0_19) (joinPieces (joinPieces u0_20 u0_21) u0_22))
+def u0_23 : okS qs0 0 11 (1,0x100200000002000040000000000000000004000000000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x100200000002000040000000000000000004000000000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x100200000002000040000000000000000004000000000) (ph := 0) 0 18 18 18 36 rfl rfl (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x100200000002000040000000000000000004000000000) (ph := 0) 0 9 9 9 18 rfl rfl u0_18 u0_19) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x100200000002000040000000000000000004000000000) (ph := 0) 18 9 27 9 18 rfl rfl (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x100200000002000040000000000000000004000000000) (ph := 0) 18 4 22 5 9 rfl rfl u0_20 u0_21) u0_22))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_24 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 0 18 = true := by decide +kernel
+def u0_24 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_25 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 18 4 = true := by decide +kernel
+def u0_25 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 18 4 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_26 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 22 5 = true := by decide +kernel
+def u0_26 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 22 5 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_27 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 27 9 = true := by decide +kernel
+def u0_27 : piece qs0 0 11 1 0x20100000000402000000000000000000000000001000 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_28 : okS qs0 0 11 (1,0x20100000000402000000000000000000000000001000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_24 (joinPieces (joinPieces u0_25 u0_26) u0_27))
+def u0_28 : okS qs0 0 11 (1,0x20100000000402000000000000000000000000001000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x20100000000402000000000000000000000000001000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x20100000000402000000000000000000000000001000) (ph := 0) 0 18 18 18 36 rfl rfl u0_24 (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x20100000000402000000000000000000000000001000) (ph := 0) 18 9 27 9 18 rfl rfl (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x20100000000402000000000000000000000000001000) (ph := 0) 18 4 22 5 9 rfl rfl u0_25 u0_26) u0_27))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_29 : piece qs0 0 11 1 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef 0 0 18 = true := by decide +kernel
+def u0_29 : piece qs0 0 11 1 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_30 : piece qs0 0 11 1 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef 0 18 9 = true := by decide +kernel
+def u0_30 : piece qs0 0 11 1 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef 0 18 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_31 : piece qs0 0 11 1 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef 0 27 9 = true := by decide +kernel
+def u0_31 : piece qs0 0 11 1 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_32 : okS qs0 0 11 (1,0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_29 (joinPieces u0_30 u0_31))
+def u0_32 : okS qs0 0 11 (1,0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef) (ph := 0) 0 18 18 18 36 rfl rfl u0_29 (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef) (ph := 0) 18 9 27 9 18 rfl rfl u0_30 u0_31))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_33 : piece qs0 0 11 1 0x400000000000000000000000000000000000080000 0 0 18 = true := by decide +kernel
+def u0_33 : piece qs0 0 11 1 0x400000000000000000000000000000000000080000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_34 : piece qs0 0 11 1 0x400000000000000000000000000000000000080000 0 18 9 = true := by decide +kernel
+def u0_34 : piece qs0 0 11 1 0x400000000000000000000000000000000000080000 0 18 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_35 : piece qs0 0 11 1 0x400000000000000000000000000000000000080000 0 27 9 = true := by decide +kernel
+def u0_35 : piece qs0 0 11 1 0x400000000000000000000000000000000000080000 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_36 : okS qs0 0 11 (1,0x400000000000000000000000000000000000080000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_33 (joinPieces u0_34 u0_35))
+def u0_36 : okS qs0 0 11 (1,0x400000000000000000000000000000000000080000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x400000000000000000000000000000000000080000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x400000000000000000000000000000000000080000) (ph := 0) 0 18 18 18 36 rfl rfl u0_33 (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x400000000000000000000000000000000000080000) (ph := 0) 18 9 27 9 18 rfl rfl u0_34 u0_35))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_37 : piece qs0 0 11 1 0x800000000000 0 0 18 = true := by decide +kernel
+def u0_37 : piece qs0 0 11 1 0x800000000000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_38 : piece qs0 0 11 1 0x800000000000 0 18 18 = true := by decide +kernel
+def u0_38 : piece qs0 0 11 1 0x800000000000 0 18 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_39 : okS qs0 0 11 (1,0x800000000000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_37 u0_38)
+def u0_39 : okS qs0 0 11 (1,0x800000000000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x800000000000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x800000000000) (ph := 0) 0 18 18 18 36 rfl rfl u0_37 u0_38)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_40 : piece qs0 0 11 1 0x200000000200000000000000000000000000000000000 0 0 18 = true := by decide +kernel
+def u0_40 : piece qs0 0 11 1 0x200000000200000000000000000000000000000000000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_41 : piece qs0 0 11 1 0x200000000200000000000000000000000000000000000 0 18 9 = true := by decide +kernel
+def u0_41 : piece qs0 0 11 1 0x200000000200000000000000000000000000000000000 0 18 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_42 : piece qs0 0 11 1 0x200000000200000000000000000000000000000000000 0 27 9 = true := by decide +kernel
+def u0_42 : piece qs0 0 11 1 0x200000000200000000000000000000000000000000000 0 27 9 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_43 : okS qs0 0 11 (1,0x200000000200000000000000000000000000000000000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_40 (joinPieces u0_41 u0_42))
+def u0_43 : okS qs0 0 11 (1,0x200000000200000000000000000000000000000000000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x200000000200000000000000000000000000000000000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x200000000200000000000000000000000000000000000) (ph := 0) 0 18 18 18 36 rfl rfl u0_40 (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 1) (H := 0x200000000200000000000000000000000000000000000) (ph := 0) 18 9 27 9 18 rfl rfl u0_41 u0_42))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_44 : okS qs0 0 11 (1,0x10000000200000040000020000000000000110,0) = true := by decide +kernel
+def u0_44 : okS qs0 0 11 (1,0x10000000200000040000020000000000000110,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_45 : okS qs0 0 11 (2,0x0,1) = true := by decide +kernel
+def u0_45 : okS qs0 0 11 (2,0x0,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_46 : okS qs0 0 11 (2,0x410004001000001004000100000200400000001000800,0) = true := by decide +kernel
+def u0_46 : okS qs0 0 11 (2,0x410004001000001004000100000200400000001000800,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_47 : piece qs0 0 11 2 0x100200004022000040000002000001000004000040000 0 0 18 = true := by decide +kernel
+def u0_47 : piece qs0 0 11 2 0x100200004022000040000002000001000004000040000 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_48 : piece qs0 0 11 2 0x100200004022000040000002000001000004000040000 0 18 18 = true := by decide +kernel
+def u0_48 : piece qs0 0 11 2 0x100200004022000040000002000001000004000040000 0 18 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_49 : okS qs0 0 11 (2,0x100200004022000040000002000001000004000040000,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_47 u0_48)
+def u0_49 : okS qs0 0 11 (2,0x100200004022000040000002000001000004000040000,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 2) (H := 0x100200004022000040000002000001000004000040000) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 2) (H := 0x100200004022000040000002000001000004000040000) (ph := 0) 0 18 18 18 36 rfl rfl u0_47 u0_48)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_50 : okS qs0 0 11 (2,0x18ef9fbfeadddffedbbfffebdfffddebff7fbffef3f6ef,0) = true := by decide +kernel
+def u0_50 : okS qs0 0 11 (2,0x18ef9fbfeadddffedbbfffebdfffddebff7fbffef3f6ef,0) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_51 : piece qs0 0 11 2 0x200400010200000200000040000020000800000080110 0 0 18 = true := by decide +kernel
+def u0_51 : piece qs0 0 11 2 0x200400010200000200000040000020000800000080110 0 0 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_52 : piece qs0 0 11 2 0x200400010200000200000040000020000800000080110 0 18 18 = true := by decide +kernel
+def u0_52 : piece qs0 0 11 2 0x200400010200000200000040000020000800000080110 0 18 18 = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_53 : okS qs0 0 11 (2,0x200400010200000200000040000020000800000080110,0) = true := completePieces (count := 36) (by decide +kernel) (joinPieces u0_51 u0_52)
+def u0_53 : okS qs0 0 11 (2,0x200400010200000200000040000020000800000080110,0) = true := completePieces (T := qs0) (Z := 0) (K := 11) (t := 2) (H := 0x200400010200000200000040000020000800000080110) (ph := 0) (count := 36) (by decide +kernel) (mergeSegments (T := qs0) (Z := 0) (K := 11) (t := 2) (H := 0x200400010200000200000040000020000800000080110) (ph := 0) 0 18 18 18 36 rfl rfl u0_51 u0_52)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_54 : okS qs0 0 11 (3,FF,1) = true := by decide +kernel
+def u0_54 : okS qs0 0 11 (3,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_55 : okS qs0 0 11 (4,FF,1) = true := by decide +kernel
+def u0_55 : okS qs0 0 11 (4,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_56 : okS qs0 0 11 (5,FF,1) = true := by decide +kernel
+def u0_56 : okS qs0 0 11 (5,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_57 : okS qs0 0 11 (6,FF,1) = true := by decide +kernel
+def u0_57 : okS qs0 0 11 (6,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_58 : okS qs0 0 11 (7,FF,1) = true := by decide +kernel
+def u0_58 : okS qs0 0 11 (7,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_59 : okS qs0 0 11 (8,FF,1) = true := by decide +kernel
+def u0_59 : okS qs0 0 11 (8,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_60 : okS qs0 0 11 (9,FF,1) = true := by decide +kernel
+def u0_60 : okS qs0 0 11 (9,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_61 : okS qs0 0 11 (10,FF,1) = true := by decide +kernel
+def u0_61 : okS qs0 0 11 (10,FF,1) = true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma u0_62 : okS qs0 0 11 (11,FF,1) = true := by decide +kernel
-def ps0 : List (Nat × Nat × Nat) := [(0,FF,1),(1,0x0,1),(1,0x1000000004000100000000000000001000800,0),(1,0x410004000000001000000000000200400000000000000,0),(1,0x20000000000000000001000000000000000,0),(1,0x4000000000000002000000000000000040000,0),(1,0x100200000002000040000000000000000004000000000,0),(1,0x20100000000402000000000000000000000000001000,0),(1,0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef,0),(1,0x400000000000000000000000000000000000080000,0),(1,0x800000000000,0),(1,0x200000000200000000000000000000000000000000000,0),(1,0x10000000200000040000020000000000000110,0),(2,0x0,1),(2,0x410004001000001004000100000200400000001000800,0),(2,0x100200004022000040000002000001000004000040000,0),(2,0x18ef9fbfeadddffedbbfffebdfffddebff7fbffef3f6ef,0),(2,0x200400010200000200000040000020000800000080110,0),(3,FF,1),(4,FF,1),(5,FF,1),(6,FF,1),(7,FF,1),(8,FF,1),(9,FF,1),(10,FF,1),(11,FF,1)]
+def u0_62 : okS qs0 0 11 (11,FF,1) = true := by decide +kernel
+def families0 : List {r : Nat × Nat × Nat // okS qs0 0 11 r = true} :=
+  [⟨(0,FF,1), u0_0⟩, ⟨(1,0x0,1), u0_1⟩, ⟨(1,0x1000000004000100000000000000001000800,0), u0_6⟩, ⟨(1,0x410004000000001000000000000200400000000000000,0), u0_9⟩, ⟨(1,0x20000000000000000001000000000000000,0), u0_13⟩, ⟨(1,0x4000000000000002000000000000000040000,0), u0_17⟩, ⟨(1,0x100200000002000040000000000000000004000000000,0), u0_23⟩, ⟨(1,0x20100000000402000000000000000000000000001000,0), u0_28⟩, ⟨(1,0x18cf8fbfeadddbfcdbbfffebdfffddebff7fbffef3e6ef,0), u0_32⟩, ⟨(1,0x400000000000000000000000000000000000080000,0), u0_36⟩, ⟨(1,0x800000000000,0), u0_39⟩, ⟨(1,0x200000000200000000000000000000000000000000000,0), u0_43⟩, ⟨(1,0x10000000200000040000020000000000000110,0), u0_44⟩, ⟨(2,0x0,1), u0_45⟩, ⟨(2,0x410004001000001004000100000200400000001000800,0), u0_46⟩, ⟨(2,0x100200004022000040000002000001000004000040000,0), u0_49⟩, ⟨(2,0x18ef9fbfeadddffedbbfffebdfffddebff7fbffef3f6ef,0), u0_50⟩, ⟨(2,0x200400010200000200000040000020000800000080110,0), u0_53⟩, ⟨(3,FF,1), u0_54⟩, ⟨(4,FF,1), u0_55⟩, ⟨(5,FF,1), u0_56⟩, ⟨(6,FF,1), u0_57⟩, ⟨(7,FF,1), u0_58⟩, ⟨(8,FF,1), u0_59⟩, ⟨(9,FF,1), u0_60⟩, ⟨(10,FF,1), u0_61⟩, ⟨(11,FF,1), u0_62⟩]
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 200000 in
-lemma v0 : Imp [] 0 12 := by
-  apply imp_run ps0 hq0 (by decide +kernel)
-  change (ps0.all (okS qs0 0 11)) = true
-  exact (allCheckedCons u0_0 (allCheckedCons u0_1 (allCheckedCons u0_6 (allCheckedCons u0_9 (allCheckedCons u0_13 (allCheckedCons u0_17 (allCheckedCons u0_23 (allCheckedCons u0_28 (allCheckedCons u0_32 (allCheckedCons u0_36 (allCheckedCons u0_39 (allCheckedCons u0_43 (allCheckedCons u0_44 (allCheckedCons u0_45 (allCheckedCons u0_46 (allCheckedCons u0_49 (allCheckedCons u0_50 (allCheckedCons u0_53 (allCheckedCons u0_54 (allCheckedCons u0_55 (allCheckedCons u0_56 (allCheckedCons u0_57 (allCheckedCons u0_58 (allCheckedCons u0_59 (allCheckedCons u0_60 (allCheckedCons u0_61 (allCheckedCons u0_62 (by rfl))))))))))))))))))))))))))))
+lemma v0 : Imp [] 0 12 := runCertificates qs0 0 12 11 rfl families0 hq0 (by decide +kernel)
 
 def C0 : Circuit := ⟨[⟨GateOp.or, [1, 2]⟩, ⟨GateOp.or, [1, 4]⟩, ⟨GateOp.or, [10, 8]⟩, ⟨GateOp.or, [3, 7]⟩, ⟨GateOp.or, [5, 4]⟩, ⟨GateOp.and, [13, 12]⟩, ⟨GateOp.or, [15, 14]⟩, ⟨GateOp.or, [13, 12]⟩, ⟨GateOp.and, [17, 16]⟩, ⟨GateOp.not, [11]⟩, ⟨GateOp.and, [19, 6]⟩, ⟨GateOp.or, [20, 18]⟩], 21⟩
 theorem ok0 : FanInTwo C0 := by
